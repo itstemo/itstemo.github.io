@@ -1,11 +1,14 @@
 ---
-import '@fontsource/instrument-serif';
-import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
 import '@fontsource-variable/inter';
-import '@fontsource-variable/newsreader';
-import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource/newsreader/latin-400.css';
+import '@fontsource/newsreader/latin-400-italic.css';
+import '@fontsource/newsreader/latin-700.css';
+import '@fontsource/newsreader/latin-700-italic.css';
 import '../styles/global.css';
-import { useTranslations, type Lang } from '../i18n/utils';
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
 
 interface Props {
   title: string;
@@ -19,6 +22,12 @@ interface Props {
 const { title, description, wordmark = true, lang = 'en', altLangHref } = Astro.props;
 
 const t = useTranslations(lang);
+const homeHref = lang === 'es' ? '/es/' : '/';
+const navLinks = [
+  { href: homeHref + 'about/', label: t('nav.about') },
+  { href: homeHref + 'blog/', label: t('nav.blog') },
+  { href: homeHref + 'contact/', label: t('nav.contact') },
+];
 const pageDescription = description ?? t('meta.description');
 const otherLang = lang === 'en' ? 'es' : 'en';
 const enHref = lang === 'en' ? Astro.url.pathname : altLangHref;
@@ -67,26 +76,32 @@ const esHref = lang === 'es' ? Astro.url.pathname : altLangHref;
     <header class="site-header">
       {
         wordmark && (
-          <a href="/" class="link wordmark">
+          <a href={homeHref} class="link wordmark">
             Temo <em>Ojeda</em>
           </a>
         )
       }
       <div class="header-right">
         <nav>
-          <a href={lang === 'en' ? '/about/' : '/es/about/'} class="link">{t('nav.about')}</a>
-          <a href={lang === 'en' ? '/blog/' : '/es/blog/'} class="link">{t('nav.blog')}</a>
-          <a href={lang === 'en' ? '/contact/' : '/es/contact/'} class="link">{t('nav.contact')}</a>
+          {navLinks.map(({ href, label }) => (
+            <a
+              href={href}
+              class="link"
+              aria-current={Astro.url.pathname === href ? 'page' : Astro.url.pathname.startsWith(href) ? 'location' : undefined}
+            >{label}</a>
+          ))}
         </nav>
         <a
           href={altLangHref}
           class="lang-toggle"
-          aria-label={`Switch to ${otherLang === 'es' ? 'Spanish' : 'English'}`}
+          lang={otherLang}
+          hreflang={otherLang}
+          aria-label={t('nav.language')}
           onclick={`localStorage.setItem('lang', '${otherLang}')`}
         >
-          {lang.toUpperCase()}
+          {otherLang.toUpperCase()}
         </a>
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <button class="theme-toggle" id="theme-toggle" aria-label={t('nav.theme')}>
       <svg
         class="icon-moon"
         width="15"

@@ -20,7 +20,7 @@ export default defineConfig({
   markdown: {
     shikiConfig: {
       themes: {
-        light: 'vitesse-light',
+        light: 'github-light-high-contrast',
         dark: 'vitesse-dark',
       },
     },
