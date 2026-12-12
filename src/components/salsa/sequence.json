@@ -20,6 +20,7 @@
     ],
     "en": {
       "name": "Basic step",
+      "prompt": "Two-hand basic",
       "variation": "Two-hand open hold",
       "first": "Forward, recover, close",
       "second": "Back, recover, close",
@@ -29,6 +30,7 @@
     },
     "es": {
       "name": "Paso básico",
+      "prompt": "Básico a dos manos",
       "variation": "Dos manos en posición abierta",
       "first": "Adelante, cambia, junta",
       "second": "Atrás, cambia, junta",
@@ -49,6 +51,7 @@
     "hands": [[346, 366], [332, 395], null, null, [255, 290], [237, 282], [149, 264], [146, 341]],
     "en": {
       "name": "Cross-body + inside turn",
+      "prompt": "Cross · inside turn",
       "variation": "Her left turn into hammerlock",
       "first": "Open by 3 · left hand low",
       "second": "She turns left · right hand high",
@@ -58,6 +61,7 @@
     },
     "es": {
       "name": "Cruce con vuelta interna",
+      "prompt": "Cruce · giro interno",
       "variation": "Ella gira a la izquierda y queda en llave",
       "first": "Abre en 3 · izquierda baja",
       "second": "Ella a la izquierda · derecha alta",
@@ -80,6 +84,7 @@
     ],
     "en": {
       "name": "Cross-body + outside turn",
+      "prompt": "Cross · unwind her",
       "variation": "Her right turn out of hammerlock",
       "first": "Keep the low hand loose",
       "second": "She turns right · both hands rise",
@@ -89,6 +94,7 @@
     },
     "es": {
       "name": "Cruce con vuelta externa",
+      "prompt": "Cruce · la libero",
       "variation": "Ella gira a la derecha y sale de la llave",
       "first": "Mantén la toma baja y suave",
       "second": "Ella a la derecha · suben ambas",
@@ -118,6 +124,7 @@
     ],
     "en": {
       "name": "His left turn",
+      "prompt": "I turn left",
       "variation": "Two hands over his head in sequence",
       "first": "Left hand over your head",
       "second": "Right follows · lower both",
@@ -127,6 +134,7 @@
     },
     "es": {
       "name": "Él gira a la izquierda",
+      "prompt": "Giro a la izquierda",
       "variation": "Dos manos por encima, una tras otra",
       "first": "Izquierda sobre tu cabeza",
       "second": "Sigue la derecha · baja ambas",
@@ -147,6 +155,7 @@
     "hands": [[335, 359], [317, 370], null, null, null, [128, 392], [160, 374], [164, 374]],
     "en": {
       "name": "Cross-body lead",
+      "prompt": "Cross · no turn",
       "variation": "Cruce · one hand, no extra turn",
       "first": "Left to her right · open on 3",
       "second": "She walks across",
@@ -156,6 +165,7 @@
     },
     "es": {
       "name": "Cruce sencillo",
+      "prompt": "Solo cruce",
       "variation": "Cross-body · una mano, sin giro extra",
       "first": "Izquierda con su derecha · abre en 3",
       "second": "Ella pasa de un lado al otro",
@@ -185,6 +195,7 @@
     ],
     "en": {
       "name": "Her right turn",
+      "prompt": "Her turn · my left hand",
       "variation": "In place · led with your left",
       "first": "Prepare on 3 · left to her right",
       "second": "She turns right under your left",
@@ -194,6 +205,7 @@
     },
     "es": {
       "name": "Ella gira a la derecha",
+      "prompt": "La giro con mi izquierda",
       "variation": "En su lugar · guías con la izquierda",
       "first": "Prepara en 3 · izquierda con su derecha",
       "second": "Ella gira bajo tu izquierda",
@@ -223,6 +235,7 @@
     ],
     "en": {
       "name": "Right turns with hand change",
+      "prompt": "I turn right · switch",
       "variation": "His right, then hers · right to right",
       "first": "He turns right · pass behind",
       "second": "She turns right · right to right",
@@ -232,6 +245,7 @@
     },
     "es": {
       "name": "Giros a la derecha con cambio",
+      "prompt": "Giro y cambio de mano",
       "variation": "Primero él, luego ella · derecha con derecha",
       "first": "Él a la derecha · cambia por detrás",
       "second": "Ella a la derecha · derecha con derecha",
@@ -261,6 +275,7 @@
     ],
     "en": {
       "name": "Basic in open hold",
+      "prompt": "Back to two hands",
       "variation": "Return from the crossed hold",
       "first": "Meet both palms",
       "second": "Two hands low",
@@ -270,6 +285,7 @@
     },
     "es": {
       "name": "Básico en posición abierta",
+      "prompt": "Vuelvo a dos manos",
       "variation": "Regreso de la toma cruzada",
       "first": "Junta las palmas con las de ella",
       "second": "Dos manos bajas",
@@ -299,6 +315,7 @@
     ],
     "en": {
       "name": "Hands-free basic",
+      "prompt": "Let go · basic",
       "variation": "Her arm styling",
       "first": "Release both hands",
       "second": "Leave room for her arms",
@@ -308,6 +325,7 @@
     },
     "es": {
       "name": "Básico suelto",
+      "prompt": "Suelto · básico",
       "variation": "Adorno de brazos de ella",
       "first": "Suelta ambas manos",
       "second": "Dale espacio para el adorno",
@@ -337,6 +355,7 @@
     ],
     "en": {
       "name": "Two-hand basic",
+      "prompt": "Reconnect both",
       "variation": "Set up his right turn",
       "first": "Reconnect both hands",
       "second": "Right hand up · left stays low",
@@ -346,6 +365,7 @@
     },
     "es": {
       "name": "Básico a dos manos",
+      "prompt": "Retomo ambas manos",
       "variation": "Preparación del giro de él a la derecha",
       "first": "Recupera las dos manos",
       "second": "Derecha alta · izquierda baja",
@@ -375,6 +395,7 @@
     ],
     "en": {
       "name": "His right turn into hammerlock",
+      "prompt": "My right turn · left low",
       "variation": "Right hand high · left hand low",
       "first": "He turns right · keep left low",
       "second": "Left hand behind your waist",
@@ -384,6 +405,7 @@
     },
     "es": {
       "name": "Él gira a la derecha en llave",
+      "prompt": "Giro · izquierda baja",
       "variation": "Derecha arriba · izquierda abajo",
       "first": "Él a la derecha · izquierda baja",
       "second": "Izquierda detrás de tu cintura",
@@ -413,6 +435,7 @@
     ],
     "en": {
       "name": "Reverse cross-body + right turn",
+      "prompt": "Unwrap · reverse cross",
       "variation": "Exit his hammerlock · right hand lead",
       "first": "Open right · release your left",
       "second": "She turns right under your right",
@@ -422,6 +445,7 @@
     },
     "es": {
       "name": "Cruce inverso con giro derecho",
+      "prompt": "Cruce inverso · salgo",
       "variation": "Salida de la llave de él · guía con derecha",
       "first": "Abre a la derecha · suelta izquierda",
       "second": "Ella gira bajo tu derecha",
@@ -451,6 +475,7 @@
     ],
     "en": {
       "name": "Her right turn",
+      "prompt": "Her turn · my right hand",
       "variation": "In place · led with your right",
       "first": "Prepare on 3 · right to her left",
       "second": "She turns right under your right",
@@ -460,6 +485,7 @@
     },
     "es": {
       "name": "Ella gira a la derecha",
+      "prompt": "La giro con mi derecha",
       "variation": "En su lugar · guías con la derecha",
       "first": "Prepara en 3 · derecha con su izquierda",
       "second": "Ella gira bajo tu derecha",
@@ -489,6 +515,7 @@
     ],
     "en": {
       "name": "His right turn, then hers",
+      "prompt": "I turn, then she turns",
       "variation": "Two right turns · same hand",
       "first": "He turns right · right hand up",
       "second": "She turns right · same hand",
@@ -498,6 +525,7 @@
     },
     "es": {
       "name": "Él y ella giran a la derecha",
+      "prompt": "Giro yo, luego ella",
       "variation": "Primero él, luego ella · misma mano",
       "first": "Él a la derecha · derecha alta",
       "second": "Ella a la derecha · misma mano",
@@ -527,6 +555,7 @@
     ],
     "en": {
       "name": "Two-hand basic",
+      "prompt": "Basic · half turn next",
       "variation": "Prepare his half turn",
       "first": "Take both hands low",
       "second": "Raise right · keep both hands",
@@ -536,6 +565,7 @@
     },
     "es": {
       "name": "Básico a dos manos",
+      "prompt": "Básico antes del enlace",
       "variation": "Prepara la media vuelta de él",
       "first": "Toma las dos manos abajo",
       "second": "Sube derecha · conserva ambas",
@@ -565,6 +595,7 @@
     ],
     "en": {
       "name": "His half right turn",
+      "prompt": "Half turn · shoulders",
       "variation": "Shoulder wrap · she’s behind him",
       "first": "Right hand over · half turn only",
       "second": "Bring both hands to shoulders",
@@ -574,6 +605,7 @@
     },
     "es": {
       "name": "Media vuelta de él a la derecha",
+      "prompt": "Media vuelta · hombros",
       "variation": "Enlace de hombros · ella detrás",
       "first": "Derecha arriba · solo media vuelta",
       "second": "Ambas manos a los hombros",
@@ -603,6 +635,7 @@
     ],
     "en": {
       "name": "Double hair comb",
+      "prompt": "Comb left, then right",
       "variation": "His left hand, then his right",
       "first": "Left over your head",
       "second": "Right over your head",
@@ -612,6 +645,7 @@
     },
     "es": {
       "name": "Doble peinado",
+      "prompt": "Peino izquierda y derecha",
       "variation": "Primero tu izquierda, luego tu derecha",
       "first": "Peinado con la izquierda",
       "second": "Peinado con la derecha",
@@ -641,6 +675,7 @@
     ],
     "en": {
       "name": "His half turn under the arms",
+      "prompt": "Duck · turn right",
       "variation": "Duck under to the right",
       "first": "Bend knees · turn right",
       "second": "Rise to face her",
@@ -650,6 +685,7 @@
     },
     "es": {
       "name": "Media vuelta por debajo",
+      "prompt": "Bajo y giro a la derecha",
       "variation": "Él sale por la derecha",
       "first": "Flexiona rodillas · gira a la derecha",
       "second": "Sube de frente a ella",
@@ -670,6 +706,7 @@
     "hands": [[292, 366], [284, 384], [233, 414], [190, 330], [215, 330], [211, 436], null, null],
     "en": {
       "name": "High-five finish",
+      "prompt": "High five · release",
       "variation": "Open basic and release",
       "first": "Slide to open hold",
       "second": "Tap both palms · release",
@@ -679,6 +716,7 @@
     },
     "es": {
       "name": "Final con palmas",
+      "prompt": "Choco y suelto",
       "variation": "Básico abierto y salida",
       "first": "Desliza hasta las manos",
       "second": "Choquen las palmas · suelta",

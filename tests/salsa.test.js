@@ -57,3 +57,11 @@ test('three right turns have different entries and finish facing the partner', (
   assert.equal(footCue(15, 4, false), 'in place');
   assert.equal(footCue(15, 4, true), 'en tu sitio');
 });
+
+test('leader prompts distinguish repeated figures in both languages', () => {
+  for (const lang of ['en', 'es']) {
+    const prompts = sequence.map((move) => move[lang].prompt);
+    assert.ok(prompts.every((cue) => cue?.trim().length > 0));
+    assert.equal(new Set(prompts).size, sequence.length);
+  }
+});

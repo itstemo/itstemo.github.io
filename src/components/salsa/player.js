@@ -108,7 +108,21 @@ function previewNext(reveal = false) {
   const quiz = practice.value === 'pause' && section < moves.length - 1 && !reveal;
   $('memory').hidden = quiz;
   $('reveal').hidden = !quiz;
+  updateNextCue();
   updateQuestion();
+}
+// Leave the first half for the current figure. The preview uses the existing
+// instructor label, keeping the footage and both dancers unobstructed.
+function updateNextCue() {
+  const target = looping() ? section : section + 1;
+  const show = beat >= 4 && beat < 8 && !!moves[target] && !$('memory').hidden;
+  $('upNext').hidden = !show;
+  $('instructor').hidden = show;
+  if (!show) return;
+  $('upLabel').textContent = looping() ? t('Repeat', 'Repite') : t('Next up', 'Sigue');
+  $('upMove').textContent = moves[target].prompt;
+  $('upNext').querySelector('.still').style.backgroundPosition =
+    list[target].querySelector('.still').style.backgroundPosition;
 }
 function updateQuestion() {
   const ask = film.paused && stoppedAt === section && $('memory').hidden;
@@ -174,8 +188,9 @@ function update() {
   const b = Math.max(-1, Math.min(8, tick - i * 8));
   const detail = pressed('notes');
   if (i !== section || beat !== b) {
-    if (i !== section) updateFigure(i);
     beat = b;
+    if (i !== section) updateFigure(i);
+    else updateNextCue();
     counts.forEach((el, k) => el.setAttribute('aria-current', String(k === b)));
     $('move').textContent = b === 8 ? t('Walk out', 'Salida libre') : moves[i].name;
     // He starts the second comb on the rest before 5.

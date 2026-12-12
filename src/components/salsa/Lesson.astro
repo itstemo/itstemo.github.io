@@ -36,7 +36,16 @@ const cmd = [
   <div class="salsa" id="salsa">
     <section id="player" aria-label={title}>
       <div id="modes">
-        <span>Instructor</span>
+        <div id="leadCue">
+          <span id="instructor">Instructor</span>
+          <div id="upNext" hidden>
+            <span class="still" aria-hidden="true"></span>
+            <div>
+              <small id="upLabel"></small>
+              <strong id="upMove"></strong>
+            </div>
+          </div>
+        </div>
         {(es ? ['Guía 3D', 'Manos', 'Pies'] : ['Leader 3D', 'Hands', 'Feet']).map((label, i) => (
           <button aria-controls="model" aria-pressed={i === 0 ? 'true' : 'false'}>
             {label}
@@ -236,7 +245,13 @@ const cmd = [
           <p>
             Compara la misma figura en Manos y después en Pies. Activa <strong>Detalles</strong> y
             toca un tiempo para detener ambas vistas. I y D indican qué pie recibe el peso. Para
-            practicar la transición, vuelve a Todo seguido.
+            practicar la transición, vuelve a <strong>Todo seguido</strong>. Del 5 al 8, mira
+            «Sigue» sobre el video. Di la frase en primera persona y prepara la mano para el 1.
+          </p>
+          <p>
+            <strong>¿Llave u hombros?</strong> Después del básico suelto, retoma ambas manos y
+            recuerda «vuelta completa, izquierda baja». Después de «giro yo, luego ella», retoma
+            ambas manos y piensa «media vuelta, hombros».
           </p>
           <p>
             <strong>En el básico</strong>, adelanta el izquierdo en 1, devuelve el peso al derecho
@@ -274,8 +289,14 @@ const cmd = [
           </p>
           <p>
             Compare the same figure in Hands, then Feet. Turn on <strong>Step details</strong> and
-            tap a count to freeze both views. L and R show which foot takes weight. Switch to Full
-            combo to practice the transition.
+            tap a count to freeze both views. L and R show which foot takes weight. Switch to
+            <strong>Full combo</strong> and look above the video on 5–8. Say the “Next up” cue from
+            the leader’s point of view and get your hand ready for 1.
+          </p>
+          <p>
+            <strong>Lock or shoulders?</strong> After the hands-free basic, reconnect and think
+            “full turn, left low.” After “I turn, then she turns,” reconnect and think “half turn,
+            shoulders.”
           </p>
           <p>
             <strong>On the basic</strong>, step forward left on 1, recover onto the right on 2, then
