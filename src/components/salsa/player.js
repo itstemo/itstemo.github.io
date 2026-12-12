@@ -1,0 +1,371 @@
+import sequence from './sequence.json';
+import { skeleton, origins, strikes, footCue } from './motion';
+import { diagrams } from './diagrams';
+
+const $ = (id) => document.getElementById(id);
+const lang = document.documentElement.lang,
+  es = lang === 'es',
+  t = (en, sp) => (es ? sp : en);
+const film = $('film'),
+  audio = $('voiceTrack'),
+  player = $('player'),
+  canvas = $('figure');
+const ink = diagrams($('overlay'), es);
+const moves = sequence.map((item) => item[lang]);
+// Approximate first weight transfer. Lead into each figure just before count 1.
+const first = 0.805,
+  period = 60 / 161.8,
+  at = (i) =>
+    i === 0 ? 0 : i >= moves.length ? film.duration || 58.88 : first + i * 8 * period - 0.285;
+const clock = (s) => '0:' + String(Math.floor(s)).padStart(2, '0');
+const timeOf = (n) => first + n * period;
+const buttons = (id) => Array.from($(id).querySelectorAll('button'));
+const list = buttons('sequence'),
+  modes = buttons('modes'),
+  counts = buttons('counts');
+const pressed = (id) => $(id).getAttribute('aria-pressed') === 'true';
+const titles = (id, label) => {
+  $(id).title = label;
+  $(id).setAttribute('aria-label', label);
+};
+const side = t(['Left', 'Right'], ['Izq.', 'Der.']);
+let section = -1,
+  beat = -1,
+  view = 0,
+  angle = 0,
+  studio,
+  loading,
+  raf,
+  lock = 0;
+film.controls = false;
+
+function syncVoice() {
+  if (!pressed('voice') || film.paused || film.seeking) {
+    audio.pause();
+    return;
+  }
+  audio.playbackRate = film.playbackRate;
+  if (Math.abs(film.currentTime - audio.currentTime) > 0.08) audio.currentTime = film.currentTime;
+  if (audio.paused)
+    audio.play().catch((err) => {
+      if (err.name !== 'AbortError') {
+        $('voice').setAttribute('aria-pressed', 'false');
+        film.volume = 1;
+      }
+    });
+}
+function frame() {
+  cancelAnimationFrame(raf);
+  update();
+  if (!film.paused) raf = requestAnimationFrame(frame);
+}
+function seek(time) {
+  audio.pause();
+  film.currentTime = time;
+  update();
+}
+function select(i) {
+  lock = Math.max(0, Math.min(moves.length - 1, i));
+  angle = origins[lock];
+  studio?.reset(angle, view === 2);
+  seek(at(lock));
+}
+function step(d) {
+  film.pause();
+  let n = section * 8 + beat + d;
+  if (pressed('loop')) n = lock * 8 + ((n - lock * 8 + 8) % 8);
+  seek(timeOf(Math.max(0, Math.min(151, n))));
+}
+function play() {
+  if (film.paused) {
+    if (film.ended) select(pressed('loop') ? lock : 0);
+    film.play();
+  } else film.pause();
+}
+function updateFigure(i) {
+  section = i;
+  const move = moves[i];
+  $('name').textContent = move.name;
+  $('variant').textContent = move.variation;
+  $('hands').textContent = move.hands;
+  $('feet').textContent = move.feet;
+  $('memory').textContent =
+    i === 18
+      ? t('Walk out and relax.', 'Sal caminando y relájate.')
+      : moves[i + 1].name + ' · ' + moves[i + 1].variation;
+  list.forEach((el, k) => el.setAttribute('aria-current', i === k ? 'step' : 'false'));
+  $('prev').disabled = i === 0;
+  $('next').disabled = i === 18;
+  const words = move.chant.split(' ');
+  counts.forEach((el, b) => {
+    const j = strikes.indexOf(b);
+    el.querySelector('span').textContent = j === -1 ? '–' : words[j];
+    el.querySelector('small').textContent = j === -1 ? t('hold', 'pausa') : side[j % 2][0];
+    titlesForStep(el, i, b);
+  });
+}
+function titlesForStep(el, i, b) {
+  const action = footCue(i, b, es) || t('Hold', 'Pausa');
+  el.title = b + 1 + ' · ' + action;
+  el.setAttribute('aria-label', el.title + ' · ' + el.querySelector('span').textContent);
+}
+function update() {
+  const time = film.currentTime;
+  if (pressed('loop') && !film.seeking && !film.paused && time >= at(lock + 1) - 0.014) {
+    seek(at(lock));
+    return;
+  }
+  const i = moves.findLastIndex((_, j) => time >= at(j) - 0.0001),
+    r = (time - first) / period;
+  const b = Math.max(0, Math.min(8, Math.floor(r - i * 8 + 0.018)));
+  if (i !== section || beat !== b) {
+    if (i !== section) updateFigure(i);
+    beat = b;
+    counts.forEach((el, k) => el.setAttribute('aria-current', String(k === b)));
+    $('move').textContent = b === 8 ? t('Walk out', 'Salida libre') : moves[i].name;
+    $('cue').textContent =
+      b === 8
+        ? t('End of combination', 'Fin de la combinación')
+        : (b < 4 ? '1–2–3 · ' : '5–6–7 · ') + (b < 4 ? moves[i].first : moves[i].second);
+    const j = strikes.indexOf(b);
+    if (b === 2 && [0, 5, 7, 8, 9, 12, 14, 18].includes(i))
+      $('cue').textContent = t('3 · Take weight on your left', '3 · Peso en el pie izquierdo');
+    $('landing').textContent =
+      b +
+      1 +
+      '   ·   ' +
+      (j < 0 ? t('Hold', 'Pausa') : side[j % 2] + '   ·   ' + footCue(i, b, es));
+    $('landing').hidden = b === 8 || !pressed('notes');
+  }
+  $('scrub').value = time;
+  $('time').textContent = clock(time) + ' / 0:59';
+  ink.clear();
+  if (view === 0) {
+    if (pressed('notes') && beat !== 8) ink.video(sequence[i], b, r, i);
+    return;
+  }
+  const pose = skeleton(Math.max(-0.99, r));
+  if (view === 3) ink.floor(pose, angle, b, r, i);
+  else {
+    const points = studio
+      ? studio.draw(pose, r, view === 2)
+      : ink.fallback(pose, angle, view === 2);
+    if (pressed('notes')) ink.hands(points);
+  }
+}
+function reset() {
+  angle = origins[Math.max(0, section)];
+  studio?.reset(angle, view === 2);
+  update();
+}
+function changeMode(index) {
+  const old = view;
+  view = index;
+  modes.forEach((el, i) => el.setAttribute('aria-pressed', String(i === view)));
+  const body = view === 1 || view === 2;
+  film.style.opacity = view ? '0' : '1';
+  film.style.pointerEvents = view ? 'none' : 'auto';
+  canvas.hidden = !body;
+  $('legend').hidden = !view;
+  $('camera').hidden = !body;
+  $('viewHint').textContent = body
+    ? t('Drag to rotate', 'Arrastra para girar')
+    : t('Overhead · next step dotted', 'Vista superior · siguiente en puntos');
+  if (body && !loading) {
+    loading = import('./studio.js')
+      .then(({ studio: create }) => {
+        studio = create(canvas, ink, update);
+        reset();
+      })
+      .catch(() => {
+        // Retain an interactive projected figure without WebGL.
+        let start;
+        canvas.onpointerdown = (e) => {
+          start = [e.clientX, angle];
+          canvas.setPointerCapture(e.pointerId);
+        };
+        canvas.onpointermove = (e) => {
+          if (start) {
+            angle = start[1] + (e.clientX - start[0]) * 0.65;
+            update();
+          }
+        };
+        canvas.onlostpointercapture = () => {
+          start = null;
+        };
+      });
+  }
+  if (!body || old === 0 || old === 3) reset();
+  else {
+    studio?.reset(angle, view === 2);
+    update();
+  }
+}
+modes.forEach((el, i) => (el.onclick = () => changeMode(i)));
+$('home').onclick = reset;
+$('rotate').onclick = () => {
+  angle += 90;
+  studio?.rotate();
+  update();
+};
+counts.forEach(
+  (el, k) =>
+    (el.onclick = () => {
+      film.pause();
+      seek(timeOf(section * 8 + k));
+    }),
+);
+list.forEach((el, i) => {
+  el.querySelector('time').textContent = clock(at(i));
+  el.onclick = () => {
+    select(i);
+    $('salsa').scrollIntoView({ block: 'start' });
+  };
+});
+$('loop').onclick = () => {
+  lock = section;
+  $('loop').setAttribute('aria-pressed', String(!pressed('loop')));
+};
+$('voice').onclick = () => {
+  $('voice').setAttribute('aria-pressed', String(!pressed('voice')));
+  film.volume = pressed('voice') ? 0.22 : 1;
+  if (pressed('voice') && !audio.readyState) audio.load();
+  syncVoice();
+};
+$('notes').onclick = () => {
+  $('notes').setAttribute('aria-pressed', String(!pressed('notes')));
+  $('caption').hidden = !pressed('notes');
+  beat = -1;
+  update();
+};
+$('play').onclick = film.onclick = play;
+$('stage').onclick = (e) => {
+  if (e.target === $('stage') && view === 3) play();
+};
+$('prev').onclick = () => select(section - 1);
+$('next').onclick = () => select(section + 1);
+$('less').onclick = () => step(-1);
+$('more').onclick = () => step(1);
+$('restart').onclick = () => select(section);
+$('start').onclick = () => {
+  $('loop').setAttribute('aria-pressed', 'false');
+  select(0);
+  $('salsa').scrollIntoView();
+  film.play();
+};
+$('help').onclick = () => {
+  film.pause();
+  $('guide').showModal();
+};
+$('close').onclick = () => $('guide').close();
+$('scrub').oninput = (e) => {
+  const time = +e.target.value;
+  lock = moves.findLastIndex((_, i) => at(i) <= time);
+  seek(time);
+};
+$('rate').onchange = (e) => {
+  film.playbackRate = +e.target.value;
+  syncVoice();
+};
+$('mute').onclick = () => {
+  film.muted = !film.muted;
+  titles(
+    'mute',
+    film.muted ? t('Unmute music', 'Activar música') : t('Mute music', 'Silenciar música'),
+  );
+  $('mute')
+    .querySelector('path')
+    .setAttribute(
+      'd',
+      'M3 9H7L12 5V19L7 15H3Z ' +
+        (film.muted ? 'M16 10L21 15 M21 10L16 15' : 'M16 9Q19 12 16 15 M19 6Q25 12 19 18'),
+    );
+};
+$('full').onclick = async () => {
+  if (document.fullscreenElement) return document.exitFullscreen();
+  if (document.fullscreenEnabled) {
+    try {
+      await player.requestFullscreen();
+      return;
+    } catch {}
+  }
+  player.classList.toggle('expanded');
+};
+function playUI() {
+  titles('play', film.paused ? t('Play', 'Reproducir') : t('Pause', 'Pausa'));
+  $('play')
+    .querySelector('path')
+    .setAttribute('d', film.paused ? 'M7 4L20 12 7 20Z' : 'M7 5H10V19H7Z M15 5H18V19H15Z');
+}
+film.onplay = () => {
+  playUI();
+  frame();
+  syncVoice();
+};
+film.onpause = () => {
+  playUI();
+  audio.pause();
+  cancelAnimationFrame(raf);
+  update();
+};
+film.onwaiting = () => audio.pause();
+film.onplaying = syncVoice;
+film.ontimeupdate = syncVoice;
+film.onseeked = () => {
+  update();
+  syncVoice();
+};
+film.onended = () => {
+  if (pressed('loop')) {
+    select(lock);
+    film.play();
+  }
+};
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') player.classList.remove('expanded');
+  if ($('guide').open || e.altKey || e.ctrlKey || e.metaKey || e.target.matches('input,select'))
+    return;
+  if (e.code === 'Space' && !e.target.matches('button:focus-visible,a')) {
+    e.preventDefault();
+    play();
+  }
+  if (e.key === 'ArrowLeft') select(section - 1);
+  if (e.key === 'ArrowRight') select(section + 1);
+  if (e.key === ',') step(-1);
+  if (e.key === '.') step(1);
+  if (e.key.toLowerCase() === 'l') $('loop').click();
+});
+// The site language switch navigates to the other static route. Resume the same beat.
+const sessionKey = 'salsa-resume';
+document.querySelector('.lang-toggle').addEventListener('click', (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  sessionStorage.setItem(
+    sessionKey,
+    JSON.stringify({
+      time: film.currentTime,
+      view,
+      rate: film.playbackRate,
+      loop: pressed('loop'),
+      voice: pressed('voice'),
+      notes: pressed('notes'),
+      playing: !film.paused,
+      stamp: Date.now(),
+    }),
+  );
+});
+update();
+const state = JSON.parse(sessionStorage.getItem(sessionKey) || 'null');
+sessionStorage.removeItem(sessionKey);
+if (state && Date.now() - state.stamp < 30000) {
+  film.playbackRate = state.rate;
+  $('rate').value = state.rate;
+  for (const key of ['notes', 'voice']) if (state[key] !== pressed(key)) $(key).click();
+  const restore = () => {
+    seek(state.time);
+    changeMode(state.view);
+    if (state.loop) $('loop').click();
+    if (state.playing) film.play().catch(() => {});
+  };
+  if (film.readyState) restore();
+  else film.addEventListener('loadedmetadata', restore, { once: true });
+}

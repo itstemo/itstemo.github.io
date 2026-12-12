@@ -1,0 +1,690 @@
+[
+  {
+    "steps": [
+      [241, 597],
+      [131, 624],
+      [65, 574],
+      [65, 582],
+      [189, 562],
+      [229, 584]
+    ],
+    "hands": [
+      [292, 333],
+      [241, 377],
+      [197, 333],
+      [175, 315],
+      [193, 377],
+      [204, 323],
+      [241, 344],
+      [328, 308]
+    ],
+    "en": {
+      "name": "Basic step",
+      "variation": "Two-hand open hold",
+      "first": "Left forward",
+      "second": "Right back",
+      "hands": "Take her right with your left and her left with your right. Keep both connections low.",
+      "feet": "1 left forward, 2 recover on right, 3 step in place beside right. Hold 4. Reverse on 5–6–7 and hold 8.",
+      "chant": "Left rock close Back rock close"
+    },
+    "es": {
+      "name": "Paso básico",
+      "variation": "Dos manos en posición abierta",
+      "first": "Izquierdo adelante",
+      "second": "Derecho atrás",
+      "hands": "Tu izquierda toma su derecha y tu derecha toma su izquierda. Mantén las manos bajas.",
+      "feet": "1 izquierdo adelante, 2 peso al derecho, 3 pisa en tu sitio junto al derecho. Pausa en 4. Invierte en 5–6–7 y pausa en 8.",
+      "chant": "Piso cambio junto Atrás cambio junto"
+    }
+  },
+  {
+    "steps": [
+      [270, 603],
+      [240, 683],
+      [122, 652],
+      [232, 709],
+      [216, 663],
+      [240, 607]
+    ],
+    "hands": [[346, 366], [332, 395], null, null, [255, 290], [237, 282], [149, 264], [146, 341]],
+    "en": {
+      "name": "Cross-body + inside turn",
+      "variation": "Her left turn into hammerlock",
+      "first": "Open by 3 · left hand low",
+      "second": "She turns left · right hand high",
+      "hands": "Keep both hands. Your right guides her left overhead. Your low left lets her right fold behind her waist.",
+      "feet": "Open left by 3 to clear her path. Step back on 5 and face her as she crosses with a left turn.",
+      "chant": "Cross body lead Her inside turn"
+    },
+    "es": {
+      "name": "Cruce con vuelta interna",
+      "variation": "Ella gira a la izquierda y queda en llave",
+      "first": "Abre en 3 · izquierda baja",
+      "second": "Ella a la izquierda · derecha alta",
+      "hands": "Conserva las dos manos. Tu derecha guía su izquierda por arriba. Tu izquierda baja deja que la derecha de ella se doble detrás de su cintura.",
+      "feet": "Abre el paso hacia tu izquierda en 3. Pisa atrás en 5 y vuelve a quedar frente a ella mientras cruza.",
+      "chant": "Abro el paso Su vuelta interna"
+    }
+  },
+  {
+    "steps": [[211, 570], [227, 543], [267, 567], null, null, [187, 627]],
+    "hands": [
+      [153, 384],
+      [139, 326],
+      [164, 337],
+      [171, 253],
+      null,
+      [259, 282],
+      [270, 275],
+      [241, 348]
+    ],
+    "en": {
+      "name": "Cross-body + outside turn",
+      "variation": "Her right turn out of hammerlock",
+      "first": "Keep the low hand loose",
+      "second": "She turns right · both hands rise",
+      "hands": "Lead back with your right. As her right arm unfolds, bring your left up too. Her forearms cross briefly above her head.",
+      "feet": "Open the return path by 3. Shift back on 5 and turn to face her on 6–7.",
+      "chant": "Unwind her arm Her outside turn"
+    },
+    "es": {
+      "name": "Cruce con vuelta externa",
+      "variation": "Ella gira a la derecha y sale de la llave",
+      "first": "Mantén la toma baja y suave",
+      "second": "Ella a la derecha · suben ambas",
+      "hands": "Guía el regreso con tu derecha. Cuando se libere su brazo derecho, sube también tu izquierda. Sus antebrazos se cruzan arriba.",
+      "feet": "Abre el camino de vuelta en 3. Pasa el peso atrás en 5 y queda frente a ella en 6–7.",
+      "chant": "Libero su brazo Su vuelta externa"
+    }
+  },
+  {
+    "steps": [
+      [211, 622],
+      [197, 662],
+      [175, 629],
+      [136, 612],
+      [159, 620],
+      [187, 652]
+    ],
+    "hands": [
+      [237, 348],
+      [190, 231],
+      [171, 304],
+      [146, 235],
+      [160, 399],
+      [252, 399],
+      [233, 363],
+      [292, 359]
+    ],
+    "en": {
+      "name": "His left turn",
+      "variation": "Two hands over his head in sequence",
+      "first": "Left hand over your head",
+      "second": "Right follows · lower both",
+      "hands": "Your left goes over your head first. Let it skim your shoulder as the right passes over. Finish in an open hold.",
+      "feet": "Turn left in short steps on 1–2–3. Finish facing her on 5, then settle on 6–7.",
+      "chant": "My left turn Both hands down"
+    },
+    "es": {
+      "name": "Él gira a la izquierda",
+      "variation": "Dos manos por encima, una tras otra",
+      "first": "Izquierda sobre tu cabeza",
+      "second": "Sigue la derecha · baja ambas",
+      "hands": "Pasa tu izquierda por encima de tu cabeza. Deja que roce tu hombro mientras pasa la derecha. Termina en posición abierta.",
+      "feet": "Gira a tu izquierda con pasos cortos en 1–2–3. Queda frente a ella en 5 y recupera el básico en 6–7.",
+      "chant": "Yo giro izquierda Bajo las manos"
+    }
+  },
+  {
+    "steps": [
+      [241, 647],
+      [225, 719],
+      [88, 712],
+      [183, 726],
+      [206, 672],
+      [236, 638]
+    ],
+    "hands": [[335, 359], [317, 370], null, null, null, [128, 392], [160, 374], [164, 374]],
+    "en": {
+      "name": "Cross-body lead",
+      "variation": "Cruce · one hand, no extra turn",
+      "first": "Left to her right · open on 3",
+      "second": "She walks across",
+      "hands": "Release your right. Use your left to invite her right hand straight across at waist height.",
+      "feet": "Step forward on 1, replace on 2 and step left out of her way on 3. Change ends of the line on 5–6–7.",
+      "chant": "Cross body lead Walk her through"
+    },
+    "es": {
+      "name": "Cruce sencillo",
+      "variation": "Cross-body · una mano, sin giro extra",
+      "first": "Izquierda con su derecha · abre en 3",
+      "second": "Ella pasa de un lado al otro",
+      "hands": "Suelta tu derecha. Con tu izquierda guía su mano derecha en línea recta a la altura de la cintura.",
+      "feet": "Avanza en 1, cambia el peso en 2 y abre a tu izquierda en 3. Cambien de extremo en la línea en 5–6–7.",
+      "chant": "Abro el paso Cruce sin giro"
+    }
+  },
+  {
+    "steps": [
+      [219, 623],
+      [304, 617],
+      [346, 664],
+      [344, 664],
+      [276, 693],
+      [253, 646]
+    ],
+    "hands": [
+      [124, 374],
+      [208, 384],
+      [233, 348],
+      [146, 323],
+      [84, 250],
+      [186, 253],
+      [190, 377],
+      [142, 428]
+    ],
+    "en": {
+      "name": "Her right turn",
+      "variation": "In place · led with your left",
+      "first": "Prepare on 3 · left to her right",
+      "second": "She turns right under your left",
+      "hands": "Raise your left by 3. Draw a small circle above her crown with her right hand. Keep this connection for your turn.",
+      "feet": "Mark 1–2–3 facing her. Rock back on 5 as she turns, then recover on 6–7.",
+      "chant": "Left hand leads Her right turn"
+    },
+    "es": {
+      "name": "Ella gira a la derecha",
+      "variation": "En su lugar · guías con la izquierda",
+      "first": "Prepara en 3 · izquierda con su derecha",
+      "second": "Ella gira bajo tu izquierda",
+      "hands": "Sube tu izquierda en 3. Traza un círculo pequeño sobre su cabeza con la derecha de ella. Conserva esa mano para tu giro.",
+      "feet": "Marca 1–2–3 de frente. Pisa atrás en 5 mientras ella gira y recupera en 6–7.",
+      "chant": "Guío con izquierda Ella gira derecha"
+    }
+  },
+  {
+    "steps": [
+      [193, 637],
+      [252, 623],
+      [338, 651],
+      [404, 643],
+      [332, 672],
+      [270, 635]
+    ],
+    "hands": [
+      [131, 454],
+      [219, 421],
+      [244, 392],
+      [233, 312],
+      [215, 250],
+      [149, 253],
+      [211, 359],
+      [160, 377]
+    ],
+    "en": {
+      "name": "Right turns with hand change",
+      "variation": "His right, then hers · right to right",
+      "first": "He turns right · pass behind",
+      "second": "She turns right · right to right",
+      "hands": "Start left to her right. Pass her right to your right behind your waist. Lift this crossed hold for her right turn.",
+      "feet": "Turn right on 1–2–3. Face her and rock back on 5–6–7 while she turns.",
+      "chant": "Right turn switch Right to right"
+    },
+    "es": {
+      "name": "Giros a la derecha con cambio",
+      "variation": "Primero él, luego ella · derecha con derecha",
+      "first": "Él a la derecha · cambia por detrás",
+      "second": "Ella a la derecha · derecha con derecha",
+      "hands": "Empieza con tu izquierda y su derecha. Pasa su derecha a tu derecha detrás de tu cintura. Sube esa toma cruzada para darle la vuelta.",
+      "feet": "Gira a la derecha en 1–2–3. De frente a ella, marca atrás en 5–6–7 mientras gira.",
+      "chant": "Giro y cambio Derecha con derecha"
+    }
+  },
+  {
+    "steps": [
+      [195, 625],
+      [265, 618],
+      [345, 651],
+      [439, 665],
+      [353, 677],
+      [265, 634]
+    ],
+    "hands": [
+      [149, 381],
+      [201, 377],
+      [248, 359],
+      [306, 381],
+      [277, 388],
+      [226, 363],
+      [211, 352],
+      [193, 330]
+    ],
+    "en": {
+      "name": "Basic in open hold",
+      "variation": "Return from the crossed hold",
+      "first": "Meet both palms",
+      "second": "Two hands low",
+      "hands": "Let the right-to-right hold go. Offer both palms and return to opposite hands.",
+      "feet": "Stay facing her for a full basic. Make each weight change small.",
+      "chant": "Back to basic Both hands low"
+    },
+    "es": {
+      "name": "Básico en posición abierta",
+      "variation": "Regreso de la toma cruzada",
+      "first": "Junta las palmas con las de ella",
+      "second": "Dos manos bajas",
+      "hands": "Suelta la toma derecha con derecha. Ofrece ambas palmas y recupera la toma de manos opuestas.",
+      "feet": "Marca un básico completo frente a ella. Haz pequeños los cambios de peso.",
+      "chant": "Vuelvo al básico Dos manos bajas"
+    }
+  },
+  {
+    "steps": [
+      [237, 626],
+      [345, 625],
+      [444, 673],
+      [494, 666],
+      [390, 671],
+      [300, 628]
+    ],
+    "hands": [
+      [171, 439],
+      [281, 450],
+      [328, 436],
+      [324, 428],
+      [375, 436],
+      [310, 428],
+      [255, 450],
+      [211, 414]
+    ],
+    "en": {
+      "name": "Hands-free basic",
+      "variation": "Her arm styling",
+      "first": "Release both hands",
+      "second": "Leave room for her arms",
+      "hands": "Release as her arms open. Let her lift and lower them on her own.",
+      "feet": "Keep your basic going without contact. Give her space on the back step.",
+      "chant": "Open and let Her arms rise"
+    },
+    "es": {
+      "name": "Básico suelto",
+      "variation": "Adorno de brazos de ella",
+      "first": "Suelta ambas manos",
+      "second": "Dale espacio para el adorno",
+      "hands": "Suelta cuando ella abra los brazos. Deja que los suba y los baje a su ritmo.",
+      "feet": "Mantén el básico sin contacto. Dale espacio al pisar atrás.",
+      "chant": "Suelto las manos Ella sube brazos"
+    }
+  },
+  {
+    "steps": [
+      [240, 631],
+      [314, 618],
+      [369, 642],
+      [425, 648],
+      [343, 672],
+      [279, 642]
+    ],
+    "hands": [
+      [175, 406],
+      [201, 414],
+      [252, 406],
+      [248, 403],
+      [252, 417],
+      [259, 410],
+      [230, 333],
+      [175, 301]
+    ],
+    "en": {
+      "name": "Two-hand basic",
+      "variation": "Set up his right turn",
+      "first": "Reconnect both hands",
+      "second": "Right hand up · left stays low",
+      "hands": "Take opposite hands. Toward 7 raise your right to her left and leave your left by your belt.",
+      "feet": "Keep the basic compact. Finish with weight on your right so your left can step into the turn.",
+      "chant": "Two hands low Right hand ready"
+    },
+    "es": {
+      "name": "Básico a dos manos",
+      "variation": "Preparación del giro de él a la derecha",
+      "first": "Recupera las dos manos",
+      "second": "Derecha alta · izquierda baja",
+      "hands": "Retoma las manos opuestas. Hacia el 7 sube tu derecha con su izquierda y deja tu izquierda a la altura del cinturón.",
+      "feet": "Acorta el básico. Termina con el peso en el derecho para entrar al giro con el izquierdo.",
+      "chant": "Tomo dos manos Preparo la derecha"
+    }
+  },
+  {
+    "steps": [
+      [191, 664],
+      [230, 648],
+      [333, 647],
+      [387, 639],
+      [290, 691],
+      [273, 669]
+    ],
+    "hands": [
+      [142, 479],
+      [211, 279],
+      [350, 414],
+      [379, 414],
+      [375, 403],
+      [346, 417],
+      [328, 410],
+      [339, 421]
+    ],
+    "en": {
+      "name": "His right turn into hammerlock",
+      "variation": "Right hand high · left hand low",
+      "first": "He turns right · keep left low",
+      "second": "Left hand behind your waist",
+      "hands": "Pass your right over your head. Keep the left low with her right so your left elbow folds behind your waist. Don’t pull.",
+      "feet": "Step in on 1, turn right on 2–3 and rock back on 5–6–7. Stay in the hammerlock.",
+      "chant": "My right turn Left stays low"
+    },
+    "es": {
+      "name": "Él gira a la derecha en llave",
+      "variation": "Derecha arriba · izquierda abajo",
+      "first": "Él a la derecha · izquierda baja",
+      "second": "Izquierda detrás de tu cintura",
+      "hands": "Pasa tu derecha sobre tu cabeza. Mantén baja tu izquierda con su derecha para que tu codo izquierdo se doble detrás de la cintura. No jales.",
+      "feet": "Entra en 1, gira a la derecha en 2–3 y marca atrás en 5–6–7. Conserva la llave.",
+      "chant": "Yo giro derecha Mano izquierda baja"
+    }
+  },
+  {
+    "steps": [
+      [357, 672],
+      [260, 671],
+      [166, 682],
+      [125, 716],
+      [200, 646],
+      [267, 650]
+    ],
+    "hands": [
+      [321, 417],
+      [284, 414],
+      [201, 439],
+      [277, 352],
+      [273, 304],
+      [252, 293],
+      [303, 392],
+      [372, 432]
+    ],
+    "en": {
+      "name": "Reverse cross-body + right turn",
+      "variation": "Exit his hammerlock · right hand lead",
+      "first": "Open right · release your left",
+      "second": "She turns right under your right",
+      "hands": "Release your left behind your waist as she passes. Lead her left hand over her head with your right. Keep that hand for her next turn.",
+      "feet": "On 1–2–3 turn your chest to the right to clear the line. As she passes on 5–6–7, finish turning right to face her.",
+      "chant": "Cross body lead Her outside turn"
+    },
+    "es": {
+      "name": "Cruce inverso con giro derecho",
+      "variation": "Salida de la llave de él · guía con derecha",
+      "first": "Abre a la derecha · suelta izquierda",
+      "second": "Ella gira bajo tu derecha",
+      "hands": "Suelta tu izquierda detrás de la cintura cuando ella pase. Con tu derecha guía su izquierda por arriba. Mantén esa toma para la siguiente vuelta.",
+      "feet": "En 1–2–3 abre el pecho a la derecha para dejarle paso. Mientras ella cruza en 5–6–7, termina de girar a tu derecha para quedar de frente.",
+      "chant": "Abro el paso Su vuelta externa"
+    }
+  },
+  {
+    "steps": [
+      [269, 651],
+      [172, 675],
+      [129, 621],
+      [94, 631],
+      [150, 629],
+      [189, 654]
+    ],
+    "hands": [
+      [350, 436],
+      [288, 432],
+      [204, 344],
+      [211, 348],
+      [292, 286],
+      [299, 337],
+      [248, 406],
+      [314, 348]
+    ],
+    "en": {
+      "name": "Her right turn",
+      "variation": "In place · led with your right",
+      "first": "Prepare on 3 · right to her left",
+      "second": "She turns right under your right",
+      "hands": "Show your right palm to her left. Circle above her head and come back palm to palm. Keep your right hand ready.",
+      "feet": "Stay on your side. Mark 1–2–3 and rock back on 5–6–7 as she turns.",
+      "chant": "Right hand leads Her right turn"
+    },
+    "es": {
+      "name": "Ella gira a la derecha",
+      "variation": "En su lugar · guías con la derecha",
+      "first": "Prepara en 3 · derecha con su izquierda",
+      "second": "Ella gira bajo tu derecha",
+      "hands": "Ofrece tu palma derecha a su izquierda. Dibuja el círculo arriba y vuelve palma con palma. Deja lista tu derecha.",
+      "feet": "Quédate en tu sitio. Marca 1–2–3 y pisa atrás en 5–6–7 mientras ella gira.",
+      "chant": "Guío con derecha Ella gira derecha"
+    }
+  },
+  {
+    "steps": [
+      [279, 633],
+      [234, 654],
+      [134, 667],
+      [59, 701],
+      [105, 657],
+      [190, 662]
+    ],
+    "hands": [
+      [252, 286],
+      [211, 315],
+      [211, 344],
+      [226, 308],
+      [244, 282],
+      [259, 341],
+      [244, 406],
+      [273, 399]
+    ],
+    "en": {
+      "name": "His right turn, then hers",
+      "variation": "Two right turns · same hand",
+      "first": "He turns right · right hand up",
+      "second": "She turns right · same hand",
+      "hands": "Keep your right with her left. Pass it over your head first, then over hers without switching hands.",
+      "feet": "Turn right on 1–2–3. Find your balance and rock back as she turns on 5–6–7.",
+      "chant": "My right turn Her right turn"
+    },
+    "es": {
+      "name": "Él y ella giran a la derecha",
+      "variation": "Primero él, luego ella · misma mano",
+      "first": "Él a la derecha · derecha alta",
+      "second": "Ella a la derecha · misma mano",
+      "hands": "Conserva tu derecha con su izquierda. Pásala primero sobre tu cabeza y luego sobre la de ella sin cambiar de mano.",
+      "feet": "Gira a la derecha en 1–2–3. Recupera el equilibrio y marca atrás mientras ella gira en 5–6–7.",
+      "chant": "Yo giro derecha Ella gira derecha"
+    }
+  },
+  {
+    "steps": [
+      [231, 640],
+      [150, 661],
+      [82, 640],
+      [33, 655],
+      [109, 643],
+      [179, 646]
+    ],
+    "hands": [
+      [306, 406],
+      [237, 406],
+      [204, 384],
+      [160, 406],
+      [146, 406],
+      [186, 392],
+      [208, 348],
+      [259, 319]
+    ],
+    "en": {
+      "name": "Two-hand basic",
+      "variation": "Prepare his half turn",
+      "first": "Take both hands low",
+      "second": "Raise right · keep both hands",
+      "hands": "Reconnect your left with her right. Start lifting your right near 7 as you did for the hammerlock. This time stop halfway.",
+      "feet": "Stay close through the basic. Shorten the step back so she can line up behind you.",
+      "chant": "Two hands low Half turn next"
+    },
+    "es": {
+      "name": "Básico a dos manos",
+      "variation": "Prepara la media vuelta de él",
+      "first": "Toma las dos manos abajo",
+      "second": "Sube derecha · conserva ambas",
+      "hands": "Retoma su derecha con tu izquierda. Sube tu derecha hacia el 7 como en la llave. Esta vez te detienes a media vuelta.",
+      "feet": "Haz el básico cerca de ella. Acorta el paso atrás para que ella pueda quedar detrás de ti.",
+      "chant": "Dos manos bajas Sigue media vuelta"
+    }
+  },
+  {
+    "steps": [
+      [256, 613],
+      [243, 626],
+      [241, 647],
+      [267, 610],
+      [244, 647],
+      [245, 640]
+    ],
+    "hands": [
+      [262, 282],
+      [215, 268],
+      [201, 341],
+      [186, 348],
+      [215, 388],
+      [197, 403],
+      [201, 363],
+      [208, 279]
+    ],
+    "en": {
+      "name": "His half right turn",
+      "variation": "Shoulder wrap · she’s behind him",
+      "first": "Right hand over · half turn only",
+      "second": "Bring both hands to shoulders",
+      "hands": "Raise your right and bring the left toward your chest. Fold both connections toward your shoulders without pulling her forward.",
+      "feet": "Turn right only halfway on 1–2–3. Face the same direction and mark 5–6–7 in place.",
+      "chant": "Half turn right Hands on shoulders"
+    },
+    "es": {
+      "name": "Media vuelta de él a la derecha",
+      "variation": "Enlace de hombros · ella detrás",
+      "first": "Derecha arriba · solo media vuelta",
+      "second": "Ambas manos a los hombros",
+      "hands": "Sube tu derecha y acerca la izquierda a tu pecho. Lleva las dos manos a tus hombros sin jalarla hacia ti.",
+      "feet": "Da solo media vuelta a la derecha en 1–2–3. Miren al mismo lado y marca 5–6–7 en tu lugar.",
+      "chant": "Media vuelta derecha Manos en hombros"
+    }
+  },
+  {
+    "steps": [
+      [247, 688],
+      [253, 637],
+      [242, 649],
+      [253, 612],
+      [251, 658],
+      [252, 636]
+    ],
+    "hands": [
+      [226, 293],
+      [233, 348],
+      [219, 359],
+      [237, 275],
+      [226, 359],
+      [233, 406],
+      [277, 377],
+      [241, 355]
+    ],
+    "en": {
+      "name": "Double hair comb",
+      "variation": "His left hand, then his right",
+      "first": "Left over your head",
+      "second": "Right over your head",
+      "hands": "Sweep your left hand over your crown, then your right. Release each grip so her palms rest on your shoulders.",
+      "feet": "Mark both halves of the basic in place. Keep facing away from her through both combs.",
+      "chant": "Comb the left Comb the right"
+    },
+    "es": {
+      "name": "Doble peinado",
+      "variation": "Primero tu izquierda, luego tu derecha",
+      "first": "Peinado con la izquierda",
+      "second": "Peinado con la derecha",
+      "hands": "Pasa tu izquierda por encima de tu cabeza y luego tu derecha. Suelta cada mano para que sus palmas queden en tus hombros.",
+      "feet": "Marca las dos mitades del básico en tu lugar. Sigue de espaldas a ella durante los dos peinados.",
+      "chant": "Peino con izquierda Peino con derecha"
+    }
+  },
+  {
+    "steps": [
+      [166, 658],
+      [197, 653],
+      [212, 634],
+      [186, 670],
+      [198, 641],
+      [211, 620]
+    ],
+    "hands": [
+      [222, 348],
+      [219, 359],
+      [241, 363],
+      [237, 359],
+      [230, 344],
+      [255, 370],
+      [255, 352],
+      [259, 355]
+    ],
+    "en": {
+      "name": "His half turn under the arms",
+      "variation": "Duck under to the right",
+      "first": "Bend knees · turn right",
+      "second": "Rise to face her",
+      "hands": "Free both hands. Let her arms slide over your shoulders as you pass under. Meet her upper arms lightly.",
+      "feet": "Soften your knees on 1. Turn halfway right on 2–3, then rise and rock back on 5–6–7. Skip the duck if space is tight.",
+      "chant": "Duck turn right Face and rock"
+    },
+    "es": {
+      "name": "Media vuelta por debajo",
+      "variation": "Él sale por la derecha",
+      "first": "Flexiona rodillas · gira a la derecha",
+      "second": "Sube de frente a ella",
+      "hands": "Deja las manos libres. Pasa por debajo mientras sus brazos resbalan sobre tus hombros. Retoma el contacto suave en sus brazos.",
+      "feet": "Flexiona en 1. Da media vuelta a la derecha en 2–3, sube y marca atrás en 5–6–7. Si falta espacio, sal sin agacharte.",
+      "chant": "Bajo giro derecha Subo de frente"
+    }
+  },
+  {
+    "steps": [
+      [267, 616],
+      [187, 636],
+      [104, 609],
+      [69, 612],
+      [138, 611],
+      [175, 609]
+    ],
+    "hands": [[292, 366], [284, 384], [233, 414], [190, 330], [215, 330], [211, 436], null, null],
+    "en": {
+      "name": "High-five finish",
+      "variation": "Open basic and release",
+      "first": "Slide to open hold",
+      "second": "Tap both palms · release",
+      "hands": "Slide out to open hold, then lift both palms for the high-five. Release and walk apart.",
+      "feet": "Rock apart and return for the tap. The last few steps are a free walk out.",
+      "chant": "Open both hands Tap and go"
+    },
+    "es": {
+      "name": "Final con palmas",
+      "variation": "Básico abierto y salida",
+      "first": "Desliza hasta las manos",
+      "second": "Choquen las palmas · suelta",
+      "hands": "Desliza las manos hasta la posición abierta. Sube ambas palmas para chocar con las de ella. Suelta y sepárense.",
+      "feet": "Aléjate y vuelve para chocar las palmas. Los últimos pasos son de salida libre.",
+      "chant": "Abro las manos Choco y salgo"
+    }
+  }
+]
