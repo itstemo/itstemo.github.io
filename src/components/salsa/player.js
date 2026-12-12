@@ -39,7 +39,12 @@ let section = -1,
   studio,
   loading,
   raf,
-  lock = 0;
+  lock = 0,
+  leadIn = 0,
+  stoppedAt = -1;
+const practice = $('practice');
+const looping = () => practice.value === 'loop';
+film.defaultPlaybackRate = film.playbackRate = +$('rate').value;
 film.controls = false;
 
 function syncVoice() {
@@ -62,42 +67,71 @@ function frame() {
   update();
   if (!film.paused) raf = requestAnimationFrame(frame);
 }
-function seek(time) {
+function seek(time, intro = -1) {
+  leadIn = intro;
+  stoppedAt = -1;
   audio.pause();
   film.currentTime = time;
   update();
 }
 function select(i) {
   lock = Math.max(0, Math.min(moves.length - 1, i));
-  seek(at(lock));
+  previewNext();
+  seek(at(lock), lock);
 }
 function step(d) {
   film.pause();
   let n = section * 8 + beat + d;
-  if (pressed('loop')) n = lock * 8 + ((n - lock * 8 + 8) % 8);
+  if (beat === -1 && d < 0) n++;
+  if (looping()) n = lock * 8 + ((n - lock * 8 + 8) % 8);
   seek(timeOf(Math.max(0, Math.min(151, n))));
 }
 function play() {
   if (film.paused) {
-    if (film.ended) select(pressed('loop') ? lock : 0);
+    if (film.ended) select(looping() ? lock : 0);
+    if (practice.value === 'pause' && beat === 7) stoppedAt = section;
     film.play();
   } else film.pause();
 }
+function showSequence(expand = false) {
+  const recall = practice.value === 'pause';
+  $('sequenceTitle').hidden = recall;
+  $('browse').hidden = !recall;
+  $('sequence').hidden = recall && !expand;
+  $('browse').setAttribute('aria-expanded', String(!$('sequence').hidden));
+  $('browse').textContent = expand
+    ? t('Hide figures', 'Ocultar figuras')
+    : t('Show all figures', 'Ver todas las figuras');
+}
+$('browse').onclick = () => showSequence($('sequence').hidden);
+function previewNext(reveal = false) {
+  const quiz = practice.value === 'pause' && section < moves.length - 1 && !reveal;
+  $('memory').hidden = quiz;
+  $('reveal').hidden = !quiz;
+  updateQuestion();
+}
+function updateQuestion() {
+  const ask = film.paused && stoppedAt === section && $('memory').hidden;
+  $('question').hidden = !ask;
+  $('cue').hidden = ask;
+}
+$('reveal').onclick = () => previewNext(true);
 function updateFigure(i) {
   section = i;
   const move = moves[i];
+  previewNext();
   $('name').textContent = move.name;
   $('variant').textContent = move.variation;
   $('hands').textContent = move.hands;
   $('feet').textContent = move.feet;
   $('memory').textContent =
-    i === 18
-      ? t('Walk out and relax.', 'Sal caminando y relájate.')
-      : moves[i + 1].name + ' · ' + moves[i + 1].variation;
+    moves[i + 1]?.name ?? t('Walk out and relax.', 'Sal caminando y relájate.');
   list.forEach((el, k) => el.setAttribute('aria-current', i === k ? 'step' : 'false'));
   $('prev').disabled = i === 0;
   $('next').disabled = i === 18;
   const words = move.chant.split(' ');
+  $('call').textContent = words.slice(0, 3).join(' ');
+  $('answer').textContent = words.slice(3).join(' ');
   counts.forEach((el, b) => {
     const j = strikes.indexOf(b);
     el.querySelector('span').textContent = j === -1 ? '–' : words[j];
@@ -112,37 +146,64 @@ function titlesForStep(el, i, b) {
 }
 function update() {
   const time = film.currentTime;
-  if (pressed('loop') && !film.seeking && !film.paused && time >= at(lock + 1) - 0.014) {
-    seek(at(lock));
-    return;
+  // A selected figure gets a short lead-in. During continuous play, give
+  // count 8 its full duration and never label the preparation as a step.
+  const r = (time - first) / period;
+  const tick = Math.floor(r + 0.002);
+  if (tick >= leadIn * 8) leadIn = -1;
+  if (!film.seeking && !film.paused) {
+    if (looping() && time >= timeOf((lock + 1) * 8) - 0.008) {
+      seek(timeOf(lock * 8));
+      return;
+    }
+    if (
+      practice.value === 'pause' &&
+      section >= 0 &&
+      section < moves.length - 1 &&
+      stoppedAt !== section &&
+      time >= timeOf(section * 8 + 7) &&
+      time < timeOf((section + 1) * 8) + period
+    ) {
+      stoppedAt = section;
+      film.pause();
+      film.currentTime = timeOf(section * 8 + 7);
+      return;
+    }
   }
-  const i = moves.findLastIndex((_, j) => time >= at(j) - 0.0001),
-    r = (time - first) / period;
-  const b = Math.max(0, Math.min(8, Math.floor(r - i * 8 + 0.018)));
+  const i = Math.max(leadIn, Math.min(moves.length - 1, Math.max(0, Math.floor(tick / 8))));
+  const b = Math.max(-1, Math.min(8, tick - i * 8));
+  const detail = pressed('notes');
   if (i !== section || beat !== b) {
     if (i !== section) updateFigure(i);
     beat = b;
     counts.forEach((el, k) => el.setAttribute('aria-current', String(k === b)));
     $('move').textContent = b === 8 ? t('Walk out', 'Salida libre') : moves[i].name;
+    // He starts the second comb on the rest before 5.
+    const second = b >= (i === 16 ? 3 : 4);
     $('cue').textContent =
       b === 8
         ? t('End of combination', 'Fin de la combinación')
-        : (b < 4 ? '1–2–3 · ' : '5–6–7 · ') + (b < 4 ? moves[i].first : moves[i].second);
+        : i === 0 && (b === 2 || b === 3)
+          ? t('Weight on left · practice in place', 'Peso al izquierdo · pisa en tu sitio')
+          : second
+            ? moves[i].second
+            : moves[i].first;
+    $('sing').dataset.half = b < 0 || b === 8 ? '' : b < 4 ? 'first' : 'second';
     const j = strikes.indexOf(b);
-    if (b === 2 && [0, 5, 7, 8, 9, 12, 14, 18].includes(i))
-      $('cue').textContent = t('3 · Take weight on your left', '3 · Peso en el pie izquierdo');
-    $('landing').textContent =
-      b +
-      1 +
-      '   ·   ' +
-      (j < 0 ? t('Hold', 'Pausa') : side[j % 2] + '   ·   ' + footCue(i, b, es));
-    $('landing').hidden = b === 8 || !pressed('notes');
+    $('beatLabel').textContent = b + 1 + ' · ';
+    $('stepLabel').textContent =
+      j < 0 ? t('Hold', 'Pausa') : side[j % 2] + ' · ' + footCue(i, b, es);
   }
+  updateQuestion();
+  $('beatLabel').hidden = view === 3 && strikes.includes(b);
+  $('landing').hidden = b < 0 || b === 8 || (view !== 3 && (!detail || view === 2));
   $('scrub').value = time;
   $('time').textContent = clock(time) + ' / 0:59';
   // Both panes are rendered from the same video clock, including paused seeks.
   videoMarks.clear();
-  if (pressed('notes') && beat !== 8) videoMarks.video(sequence[i], b, r, i);
+  if (b >= 0 && b < 8 && (detail || view === 2)) {
+    videoMarks.video(sequence[i], b, r, i, view);
+  }
   ink.clear();
   const pose = skeleton(Math.max(-0.99, r));
   if (view === 3) ink.floor(pose, origins[i], b, r, i);
@@ -150,7 +211,7 @@ function update() {
     const points = studio
       ? studio.draw(pose, r, view === 2)
       : ink.fallback(pose, angle, view === 2);
-    if (pressed('notes')) ink.hands(points);
+    if (detail || view === 2) ink.hands(points);
   }
 }
 function reset() {
@@ -213,12 +274,16 @@ list.forEach((el, i) => {
   el.querySelector('time').textContent = clock(at(i));
   el.onclick = () => {
     select(i);
+    showSequence();
     $('salsa').scrollIntoView({ block: 'start' });
   };
 });
-$('loop').onclick = () => {
+practice.onchange = () => {
   lock = section;
-  $('loop').setAttribute('aria-pressed', String(!pressed('loop')));
+  stoppedAt = -1;
+  showSequence();
+  previewNext();
+  if (looping() && beat === 8) select(section);
 };
 $('voice').onclick = () => {
   $('voice').setAttribute('aria-pressed', String(!pressed('voice')));
@@ -228,8 +293,7 @@ $('voice').onclick = () => {
 };
 $('notes').onclick = () => {
   $('notes').setAttribute('aria-pressed', String(!pressed('notes')));
-  $('caption').hidden = !pressed('notes');
-  beat = -1;
+  $('salsa').classList.toggle('detailed', pressed('notes'));
   update();
 };
 $('play').onclick = film.onclick = play;
@@ -240,9 +304,14 @@ $('prev').onclick = () => select(section - 1);
 $('next').onclick = () => select(section + 1);
 $('less').onclick = () => step(-1);
 $('more').onclick = () => step(1);
-$('restart').onclick = () => select(section);
+$('restart').onclick = () => {
+  select(section);
+  if (practice.value === 'pause') film.play();
+};
 $('start').onclick = () => {
-  $('loop').setAttribute('aria-pressed', 'false');
+  practice.value = 'all';
+  showSequence();
+  previewNext();
   select(0);
   $('salsa').scrollIntoView();
   film.play();
@@ -254,7 +323,7 @@ $('help').onclick = () => {
 $('close').onclick = () => $('guide').close();
 $('scrub').oninput = (e) => {
   const time = +e.target.value;
-  lock = moves.findLastIndex((_, i) => at(i) <= time);
+  lock = moves.findLastIndex((_, i) => i === 0 || timeOf(i * 8) <= time);
   seek(time);
 };
 $('rate').onchange = (e) => {
@@ -310,7 +379,7 @@ film.onseeked = () => {
   syncVoice();
 };
 film.onended = () => {
-  if (pressed('loop')) {
+  if (looping()) {
     select(lock);
     film.play();
   }
@@ -327,7 +396,10 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') select(section + 1);
   if (e.key === ',') step(-1);
   if (e.key === '.') step(1);
-  if (e.key.toLowerCase() === 'l') $('loop').click();
+  if (e.key.toLowerCase() === 'l') {
+    practice.value = looping() ? 'all' : 'loop';
+    practice.onchange();
+  }
 });
 // The site language switch navigates to the other static route. Resume the same beat.
 const sessionKey = 'salsa-resume';
@@ -339,7 +411,9 @@ document.querySelector('.lang-toggle').addEventListener('click', (e) => {
       time: film.currentTime,
       view,
       rate: film.playbackRate,
-      loop: pressed('loop'),
+      practice: practice.value,
+      leadIn,
+      stoppedAt,
       voice: pressed('voice'),
       notes: pressed('notes'),
       playing: !film.paused,
@@ -355,9 +429,13 @@ if (state && Date.now() - state.stamp < 30000) {
   $('rate').value = state.rate;
   for (const key of ['notes', 'voice']) if (state[key] !== pressed(key)) $(key).click();
   const restore = () => {
-    seek(state.time);
+    practice.value = state.practice || 'all';
+    showSequence();
+    seek(state.time, state.leadIn);
     changeMode(state.view || 1);
-    if (state.loop) $('loop').click();
+    previewNext();
+    lock = section;
+    stoppedAt = state.stoppedAt ?? -1;
     if (state.playing) film.play().catch(() => {});
   };
   if (film.readyState) restore();

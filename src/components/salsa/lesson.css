@@ -106,6 +106,15 @@ body:has(.salsa) .site-header {
     margin: 22px 0;
     flex-wrap: wrap;
   }
+  & #practice {
+    appearance: auto;
+    color-scheme: inherit;
+    background: transparent;
+    padding: 0;
+    font-size: 0.85rem;
+    font-weight: 650;
+    min-height: 32px;
+  }
   & .tools button {
     display: flex;
     align-items: center;
@@ -139,6 +148,35 @@ body:has(.salsa) .site-header {
   }
   & #variant {
     margin-top: 6px;
+  }
+  & #sing {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font: 600 clamp(1.05rem, 1.36vw, 1.35rem)/1.3 var(--font-serif);
+    text-align: center;
+    margin: 24px 0 8px;
+    text-wrap: balance;
+  }
+  & #sing[data-half='first'] #answer,
+  & #sing[data-half='second'] #call {
+    color: var(--muted);
+    font-weight: 400;
+  }
+  &:not(.detailed) #counts span,
+  &:not(.detailed) #counts small,
+  &:not(.detailed) .breakdown,
+  &.detailed #sing {
+    display: none;
+  }
+  &:not(.detailed) #counts {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    margin: 0 0 22px;
+  }
+  &:not(.detailed) #counts b {
+    font-size: 15px;
+  }
+  &:not(.detailed) #counts button {
+    min-height: 42px;
   }
   & #counts {
     display: grid;
@@ -183,6 +221,9 @@ body:has(.salsa) .site-header {
     font-size: 0.86rem;
     font-weight: 800;
     padding-top: 2px;
+  }
+  & #reveal {
+    font-family: var(--font-body);
   }
   & #memory {
     font-style: italic;
@@ -302,7 +343,8 @@ body:has(.salsa) .site-header {
   & #move {
     font: italic 3.4cqw/1.07 var(--font-display);
   }
-  & #cue {
+  & #cue,
+  & #question {
     font-size: 1.8cqw;
     font-weight: 600;
     text-shadow: 0 1px 3px var(--salsa-stage);
@@ -438,6 +480,7 @@ body:has(.salsa) .site-header {
   .salsa .tools {
     gap: 13px;
   }
+  .salsa #practice,
   .salsa .tools button {
     font-size: 0.77rem;
   }
@@ -468,6 +511,7 @@ body:has(.salsa) .site-header {
     margin: 8px 0;
     gap: 10px;
   }
+  .salsa #practice,
   .salsa .tools button {
     gap: 5px;
     font-size: clamp(11px, 3vw, 13px);
@@ -529,7 +573,8 @@ body:has(.salsa) .site-header {
     .salsa #move {
       font-size: clamp(18px, 5.6cqw, 24px);
     }
-    .salsa #cue {
+    .salsa #cue,
+    .salsa #question {
       font-size: clamp(10px, 3.45cqw, 14px);
       line-height: 1.2;
     }

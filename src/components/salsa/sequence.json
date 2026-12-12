@@ -21,19 +21,19 @@
     "en": {
       "name": "Basic step",
       "variation": "Two-hand open hold",
-      "first": "Left forward",
-      "second": "Right back",
+      "first": "Forward, recover, close",
+      "second": "Back, recover, close",
       "hands": "Take her right with your left and her left with your right. Keep both connections low.",
-      "feet": "1 left forward, 2 recover on right, 3 step in place beside right. Hold 4. Reverse on 5–6–7 and hold 8.",
+      "feet": "Left forward, recover on right, then put weight on left in place on 3. He travels back here. Keep it small for practice. Reverse on 5–6–7.",
       "chant": "Left rock close Back rock close"
     },
     "es": {
       "name": "Paso básico",
       "variation": "Dos manos en posición abierta",
-      "first": "Izquierdo adelante",
-      "second": "Derecho atrás",
+      "first": "Adelante, cambia, junta",
+      "second": "Atrás, cambia, junta",
       "hands": "Tu izquierda toma su derecha y tu derecha toma su izquierda. Mantén las manos bajas.",
-      "feet": "1 izquierdo adelante, 2 peso al derecho, 3 pisa en tu sitio junto al derecho. Pausa en 4. Invierte en 5–6–7 y pausa en 8.",
+      "feet": "Izquierdo adelante, peso al derecho y en 3 pisa con el izquierdo en tu sitio. Él se desplaza hacia atrás. Practica con pasos cortos. Invierte en 5–6–7.",
       "chant": "Piso cambio junto Atrás cambio junto"
     }
   },
@@ -379,7 +379,7 @@
       "first": "He turns right · keep left low",
       "second": "Left hand behind your waist",
       "hands": "Pass your right over your head. Keep the left low with her right so your left elbow folds behind your waist. Don’t pull.",
-      "feet": "Step in on 1, turn right on 2–3 and rock back on 5–6–7. Stay in the hammerlock.",
+      "feet": "Start turning right as you step on 1. Keep turning through 2–3 and rock back on 5–6–7. Stay in the hammerlock.",
       "chant": "My right turn Left stays low"
     },
     "es": {
@@ -388,7 +388,7 @@
       "first": "Él a la derecha · izquierda baja",
       "second": "Izquierda detrás de tu cintura",
       "hands": "Pasa tu derecha sobre tu cabeza. Mantén baja tu izquierda con su derecha para que tu codo izquierdo se doble detrás de la cintura. No jales.",
-      "feet": "Entra en 1, gira a la derecha en 2–3 y marca atrás en 5–6–7. Conserva la llave.",
+      "feet": "Empieza a girar a la derecha al pisar en 1. Sigue en 2–3 y marca atrás en 5–6–7. Conserva la llave.",
       "chant": "Yo giro derecha Mano izquierda baja"
     }
   },
@@ -645,7 +645,7 @@
       "first": "Bend knees · turn right",
       "second": "Rise to face her",
       "hands": "Free both hands. Let her arms slide over your shoulders as you pass under. Meet her upper arms lightly.",
-      "feet": "Soften your knees on 1. Turn halfway right on 2–3, then rise and rock back on 5–6–7. Skip the duck if space is tight.",
+      "feet": "Bend as you turn right on 1. Finish the half turn and rise by 3. Rock back on 5–6–7. Skip the duck if space is tight.",
       "chant": "Duck turn right Face and rock"
     },
     "es": {
@@ -654,7 +654,7 @@
       "first": "Flexiona rodillas · gira a la derecha",
       "second": "Sube de frente a ella",
       "hands": "Deja las manos libres. Pasa por debajo mientras sus brazos resbalan sobre tus hombros. Retoma el contacto suave en sus brazos.",
-      "feet": "Flexiona en 1. Da media vuelta a la derecha en 2–3, sube y marca atrás en 5–6–7. Si falta espacio, sal sin agacharte.",
+      "feet": "Flexiona al girar a la derecha en 1. Termina la media vuelta y sube para el 3. Marca atrás en 5–6–7. Si falta espacio, sal sin agacharte.",
       "chant": "Bajo giro derecha Subo de frente"
     }
   },

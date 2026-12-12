@@ -57,7 +57,7 @@ export function diagrams(canvas, es) {
   function clear() {
     c.clearRect(0, 0, 576, 768);
   }
-  function video(move, beat, r, section) {
+  function video(move, beat, r, section, view) {
     const phase = r - section * 8 - beat;
     if (beat === 8) return;
     // Between observed positions, ease the ring along the guiding hand.
@@ -65,7 +65,7 @@ export function diagrams(canvas, es) {
     const point = move.hands[beat],
       next = move.hands[beat + 1];
     const u = Math.max(0, Math.min(1, phase));
-    if (point && phase > -0.1) {
+    if (view !== 3 && point && phase > -0.1) {
       const follow = next && Math.hypot(...minus(next, point)) < 155;
       const focus = follow ? mix(point, next, u) : point;
       c.save();
@@ -74,10 +74,8 @@ export function diagrams(canvas, es) {
       circle(focus, 30, white, 3);
       circle(focus, 34 + u * 12, white, 1);
       c.restore();
-    } else if (section === 0 && beat === 0 && phase < -0.1) {
-      circle([256, 355], 33, dark, 5);
-      circle([256, 355], 33, white, 3);
     }
+    if (view === 2) return;
     // Sparse observed ankle locations. Do not draw through partner occlusions.
     const j = strikes.indexOf(beat),
       q = move.steps[j];
@@ -131,7 +129,8 @@ export function diagrams(canvas, es) {
     for (let y = 125; y < 640; y += 50)
       for (let x = 38; x < 576; x += 50) circle([x, y], 1.6, grid);
     const { feet, yaw } = pose;
-    const live = beat === 8 ? -1 : strikes.indexOf(beat === 3 || beat === 7 ? beat - 1 : beat) % 2;
+    const live =
+      beat === 8 || beat < 0 ? -1 : strikes.indexOf(beat === 3 || beat === 7 ? beat - 1 : beat) % 2;
     const phase = Math.max(0, r - section * 8 - beat),
       strike = strikes.includes(beat);
     const nextSide = feet[0].next[0] < feet[1].next[0] ? 0 : 1;
@@ -139,6 +138,7 @@ export function diagrams(canvas, es) {
     const from = map(feet[nextSide].f),
       to = map(next.slice(1, 4));
     if (
+      next[0] >= section * 8 &&
       next[0] < (section + 1) * 8 &&
       next[0] > r &&
       Math.hypot(to[0] - from[0], to[1] - from[1]) > 40

@@ -56,10 +56,12 @@ function makeSteps() {
     [16, -2, 175],
     [-6, -2, 180],
   ];
-  const right = [
-    [-8, 22, 28],
-    [-15, 0, 159],
-    [9, 4, 304],
+  // The leader starts turning before the foot lands. Keep the hand change,
+  // hammerlock and single-hand turn on their own observed facing angles.
+  const right = (one, two, three) => [
+    [-8, 22, one],
+    [-15, 0, two],
+    [9, 4, three],
     [12, -23, 360],
     [-10, 0, 360],
     [12, 0, 360],
@@ -72,11 +74,11 @@ function makeSteps() {
     [-12, -4, -354],
     [10, -4, -360],
   ];
-  const half = [
-    [-7, 22, 25],
-    [-14, 2, 124],
+  const half = (one, two, back) => [
+    [-7, 22, one],
+    [-14, 2, two],
     [9, 1, 180],
-    [-11, 15, 180],
+    [-11, back, 180],
     [11, 1, 180],
     [-11, 2, 180],
   ];
@@ -95,18 +97,18 @@ function makeSteps() {
     left,
     cross,
     simple(),
-    right,
+    right(121, 248, 338),
     simple(21),
     simple(27),
     simple(23),
-    right,
+    right(96, 186, 283),
     rev,
     simple(20),
-    right,
+    right(62, 180, 279),
     simple(20),
-    half,
+    half(39, 131, 2),
     simple(0),
-    half,
+    half(95, 149, 15),
     simple(30),
     walk,
   ];
@@ -166,14 +168,14 @@ const poses = {
   out: [47, -25, 25],
   halo: [3, 46, 3],
   temple: [21, 26, 13],
-  neck: [19, 3, -6],
+  neck: [21, 3, -6],
+  crown: [18, 40, 4],
   back: [4, -40, -19],
   hip: [26, -42, -5],
-  pass: [-6, -41, -21],
+  pass: [6, -40, -19],
   reach: [27, -6, 53],
   tap: [22, 15, 54],
   far: [-24, -21, 34],
-  fold: [-9, 1, 14],
   drop: [20, -16, 8],
   duck: [27, -45, 28],
   wide: [46, -7, 32],
@@ -224,6 +226,7 @@ arms(
   [1, 'prep', 'chest'],
   [1.9, 'halo', 'prep'],
   [2.6, 'halo', 'high'],
+  [2.95, 'crown', 'side'],
   [3.3, 'neck', 'halo'],
   [4.2, 'chest', 'temple'],
   [5.25, 'o', 'o'],
@@ -231,7 +234,7 @@ arms(
 );
 arms(
   4,
-  [1, 'prep', 'free'],
+  [1, 'o', 'free'],
   [2, 'o', 'wait'],
   [3, 'o', 'wait'],
   [5, 'far', 'hip'],
@@ -251,10 +254,10 @@ arms(
 arms(
   6,
   [0.75, 'hip', 'hip'],
-  [1.6, 'back', 'hip'],
-  [2.1, 'back', 'pass'],
-  [2.65, 'hip', 'hip'],
-  [3.3, 'wait', 'chest'],
+  [1.15, 'hip', 'hip'],
+  [1.72, 'back', 'pass'],
+  [2.15, 'hip', 'hip'],
+  [2.95, 'wait', 'chest'],
   [4, 'wait', 'prep'],
   [5, 'wait', 'across'],
   [6, 'prep', 'high'],
@@ -289,10 +292,11 @@ arms(
 arms(
   10,
   [0.6, 'low', 'prep'],
-  [1, 'low', 'temple'],
-  [1.6, 'hip', 'halo'],
-  [2.3, 'back', 'halo'],
-  [3, 'back', 'prep'],
+  [1, 'low', 'halo'],
+  [1.55, 'hip', 'halo'],
+  [2.2, 'back', 'crown'],
+  [2.8, 'back', 'temple'],
+  [3.5, 'back', 'prep'],
   [4, 'back', 'chest'],
   [5, 'back', 'o'],
   [7, 'back', 'o'],
@@ -322,9 +326,9 @@ arms(
 arms(
   13,
   [0.4, 'wait', 'prep'],
-  [1, 'chest', 'temple'],
-  [2, 'chest', 'halo'],
-  [3, 'wait', 'prep'],
+  [1, 'chest', 'halo'],
+  [2, 'chest', 'crown'],
+  [3, 'wait', 'temple'],
   [4, 'wait', 'prep'],
   [5, 'wait', 'across'],
   [5.8, 'wait', 'high'],
@@ -345,20 +349,23 @@ arms(
   [0.5, 'low', 'prep'],
   [1, 'o', 'temple'],
   [2, 'chest', 'halo'],
+  [2.35, 'chest', 'crown'],
   [2.8, 'neck', 'neck'],
-  [4, 'fold', 'fold'],
+  [4, 'neck', 'neck'],
   [5, 'neck', 'neck'],
   [7, 'neck', 'neck'],
 );
 arms(
   16,
-  [0.35, 'temple', 'neck'],
-  [1, 'halo', 'neck'],
-  [1.9, 'fold', 'neck'],
+  [0.05, 'temple', 'neck'],
+  [0.45, 'halo', 'neck'],
+  [1, 'crown', 'neck'],
+  [1.55, 'neck', 'neck'],
   [2.6, 'chest', 'neck'],
-  [3.5, 'chest', 'temple'],
-  [4.4, 'chest', 'halo'],
-  [5.25, 'wait', 'fold'],
+  [3, 'chest', 'temple'],
+  [3.65, 'chest', 'halo'],
+  [4.25, 'chest', 'crown'],
+  [4.95, 'wait', 'neck'],
   [6, 'free', 'drop'],
   [7, 'wait', 'wait'],
 );
@@ -405,9 +412,9 @@ function skeleton(r) {
         [134, 0],
         [135, 0.18],
         [136, 0.8],
-        [136.65, 1],
-        [137.35, 0.94],
-        [138.75, 0],
+        [136.2, 1],
+        [137, 0.68],
+        [138, 0],
       ],
       r,
     )[0];
@@ -427,8 +434,11 @@ function skeleton(r) {
       hip = plus(root, local([sign * 10, 0, 0]));
     let target = h.slice(3 * s, 3 * s + 3);
     target[1] += Math.sin(r * Math.PI) * 1.7;
-    const hand = plus(torso, local(target)),
-      ankle = plus(f, [0, 6, 0]);
+    // Straight interpolation between two comb positions can cut through the head.
+    const wrist = plus(torso, local(target));
+    const offset = minus(wrist, head);
+    const hand = norm(offset) < 19 ? plus(head, mul(unit(offset), 19)) : wrist;
+    const ankle = plus(f, [0, 6, 0]);
     const elbow = hinge(shoulder, hand, local([sign * 0.86, -1, target[2] < 0 ? -0.8 : -0.34]), 34);
     const knee = hinge(hip, ankle, spin([sign * 0.08, 0, 1], (yaw + angle) / 2), 44);
     return {
@@ -466,7 +476,7 @@ function footCue(p, b, spanish) {
       'step in|open right|clear line|turn right|pivot|face her',
       'step out|turn left|pivot|finish turn|replace|close',
       'step in|turn right|finish turn|back|replace|close',
-      'step in|turn right|stop halfway|small step|replace|close',
+      'step in|turn right|stop halfway|in place|in place|in place',
       'in place|in place|in place|in place|in place|in place',
       'bend knees|turn right|face her|rock back|replace|close',
     ],
@@ -476,7 +486,7 @@ function footCue(p, b, spanish) {
       'entra|abre a la der.|deja paso|gira a la der.|pivota|de frente',
       'abre|gira a la izq.|pivota|termina|cambia peso|junta',
       'entra|gira a la der.|termina|atrás|cambia peso|junta',
-      'entra|gira a la der.|media vuelta|paso corto|cambia peso|junta',
+      'entra|gira a la der.|media vuelta|en tu sitio|en tu sitio|en tu sitio',
       'en tu sitio|en tu sitio|en tu sitio|en tu sitio|en tu sitio|en tu sitio',
       'flexiona|gira a la der.|de frente|atrás|cambia peso|junta',
     ],

@@ -37,3 +37,23 @@ test('the cross opens left and the hammerlock exit opens right on 3', () => {
   assert.ok(skeleton(8 + 2).yaw < origins[1]);
   assert.ok(skeleton(11 * 8 + 2).yaw > origins[11]);
 });
+
+test('hands clear the head throughout turns and combs', () => {
+  for (let frame = 0; frame < 152 * 20; frame++) {
+    const pose = skeleton(frame / 20);
+    for (const { hand } of pose.sides) {
+      const distance = Math.hypot(...hand.map((n, i) => n - pose.head[i]));
+      assert.ok(distance >= 18.99);
+    }
+  }
+});
+
+test('three right turns have different entries and finish facing the partner', () => {
+  const facing = (i, b) => skeleton(8 * i + b).yaw - origins[i];
+  assert.ok(facing(6, 0) > facing(10, 0));
+  assert.ok(facing(10, 0) > facing(13, 0));
+  for (const i of [6, 10, 13]) assert.equal(facing(i, 4), 360);
+  assert.equal(facing(15, 4), 180);
+  assert.equal(footCue(15, 4, false), 'in place');
+  assert.equal(footCue(15, 4, true), 'en tu sitio');
+});

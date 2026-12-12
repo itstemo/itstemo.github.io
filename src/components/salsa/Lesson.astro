@@ -47,6 +47,9 @@ const cmd = [
         <div id="caption">
           <span id="move"></span>
           <span id="cue"></span>
+          <span id="question" hidden>
+            {t('What comes next?', '¿Qué sigue?')}
+          </span>
         </div>
         <div class="demo">
           <video
@@ -74,7 +77,10 @@ const cmd = [
             <span id="viewHint"></span>
             <span>{t('Right', 'Derecha')}</span>
           </div>
-          <div id="landing"></div>
+          <div id="landing">
+            <span id="beatLabel"></span>
+            <span id="stepLabel"></span>
+          </div>
         </div>
       </div>
       <div class="transport">
@@ -95,7 +101,7 @@ const cmd = [
                   <span id="time"></span>
                   <select id="rate" aria-label={t('Speed', 'Velocidad')}>
                     {[0.25, 0.5, 0.75, 1].map((r) => (
-                      <option value={r} selected={r === 1}>
+                      <option value={r} selected={r === 0.75}>
                         {r}×
                       </option>
                     ))}
@@ -123,15 +129,17 @@ const cmd = [
       </div>
       <p class="intro">{t('Leader’s practice', 'Práctica del guía')} · Salsa cubana en línea</p>
       <div class="tools">
-        {[
-          ['notes', t('Annotations', 'Pistas')],
-          ['voice', t('Voice', 'Voz')],
-          ['loop', t('Loop figure', 'Repetir figura')],
-        ].map(([id, label]) => (
-          <button id={id} aria-pressed={id === 'notes' ? 'true' : 'false'}>
-            {label}
-          </button>
-        ))}
+        <select id="practice" aria-label={t('Playback mode', 'Modo de práctica')}>
+          <option value="all">{t('Full combo', 'Todo seguido')}</option>
+          <option value="pause">{t('Pause after each', 'Pausa por figura')}</option>
+          <option value="loop">{t('Loop figure', 'Repetir figura')}</option>
+        </select>
+        <button id="voice" aria-pressed="false">
+          {t('Voice', 'Voz')}
+        </button>
+        <button id="notes" aria-pressed="false">
+          {t('Step details', 'Detalles')}
+        </button>
       </div>
       <div class="live">
         <div class="row">
@@ -150,6 +158,10 @@ const cmd = [
           </div>
         </div>
         <p id="variant"></p>
+        <div id="sing">
+          <span id="call"></span>
+          <span id="answer"></span>
+        </div>
         <div id="counts">
           {Array.from({ length: 8 }, (_, i) => (
             <button>
@@ -163,17 +175,28 @@ const cmd = [
           {[
             ['hands', t('Hands', 'Manos')],
             ['feet', t('Feet', 'Pies')],
-            ['memory', t('Next', 'Sigue')],
           ].map(([id, label]) => (
-            <div>
+            <div class="breakdown">
               <dt>{label}</dt>
               <dd id={id}></dd>
             </div>
           ))}
+          <div>
+            <dt>{t('Next', 'Sigue')}</dt>
+            <dd>
+              <button id="reveal" class="link" aria-controls="memory" hidden>
+                {t('Show next move', 'Ver siguiente figura')}
+              </button>
+              <span id="memory"></span>
+            </dd>
+          </div>
         </dl>
       </div>
       <div class="row">
-        <h2>{t('Full sequence', 'Secuencia completa')}</h2>
+        <h2 id="sequenceTitle">{t('Full sequence', 'Secuencia completa')}</h2>
+        <button class="link" id="browse" aria-controls="sequence" aria-expanded="false" hidden>
+          {t('Show all figures', 'Ver todas las figuras')}
+        </button>
         <button class="link" id="start">
           {t('Play all', 'Ver todo')}
         </button>
@@ -206,9 +229,14 @@ const cmd = [
       {es ? (
         <div>
           <p>
-            Compara el video de la izquierda con Guía 3D, Manos o Pies a la derecha. Toca un tiempo
-            para pausar ambos. Prueba a 0.5×. Sigue al hombre de camiseta oscura y canta una palabra
-            por paso. Activa la voz para oír el ritmo. I y D indican qué pie recibe el peso.
+            Empieza con <strong>Pausa por figura</strong>. Mira al guía y canta las dos frases con
+            la voz. En la pausa, di qué figura sigue antes de verla. Pulsa reproducir para continuar
+            o la flecha circular para volver a empezar la figura.
+          </p>
+          <p>
+            Compara la misma figura en Manos y después en Pies. Activa <strong>Detalles</strong> y
+            toca un tiempo para detener ambas vistas. I y D indican qué pie recibe el peso. Para
+            practicar la transición, vuelve a Todo seguido.
           </p>
           <p>
             <strong>En el básico</strong>, adelanta el izquierdo en 1, devuelve el peso al derecho
@@ -240,10 +268,14 @@ const cmd = [
       ) : (
         <div>
           <p>
-            Compare the instructor on the left with Leader 3D, Hands or Feet on the right. Tap a
-            count to pause both views together. Start at 0.5×. Follow the man in the dark shirt and
-            sing one word per step. Turn on Voice to hear the rhythm. L and R show which foot takes
-            weight.
+            Start with <strong>Pause after each</strong>. Watch the leader and sing both phrases
+            with Voice. At the pause, try to name the next move before revealing it. Press play to
+            continue or the circular arrow to revisit the figure.
+          </p>
+          <p>
+            Compare the same figure in Hands, then Feet. Turn on <strong>Step details</strong> and
+            tap a count to freeze both views. L and R show which foot takes weight. Switch to Full
+            combo to practice the transition.
           </p>
           <p>
             <strong>On the basic</strong>, step forward left on 1, recover onto the right on 2, then
