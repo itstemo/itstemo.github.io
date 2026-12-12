@@ -11,6 +11,7 @@ const film = $('film'),
   player = $('player'),
   canvas = $('figure');
 const ink = diagrams($('overlay'), es);
+const videoMarks = diagrams($('videoMarks'), es);
 const moves = sequence.map((item) => item[lang]);
 // Approximate first weight transfer. Lead into each figure just before count 1.
 const first = 0.805,
@@ -29,10 +30,12 @@ const titles = (id, label) => {
   $(id).setAttribute('aria-label', label);
 };
 const side = t(['Left', 'Right'], ['Izq.', 'Der.']);
+// Start slightly behind the filmed side view so both arms stay visible.
+const cameraStart = -72;
 let section = -1,
   beat = -1,
-  view = 0,
-  angle = 0,
+  view = 1,
+  angle = cameraStart,
   studio,
   loading,
   raf,
@@ -66,8 +69,6 @@ function seek(time) {
 }
 function select(i) {
   lock = Math.max(0, Math.min(moves.length - 1, i));
-  angle = origins[lock];
-  studio?.reset(angle, view === 2);
   seek(at(lock));
 }
 function step(d) {
@@ -139,13 +140,12 @@ function update() {
   }
   $('scrub').value = time;
   $('time').textContent = clock(time) + ' / 0:59';
+  // Both panes are rendered from the same video clock, including paused seeks.
+  videoMarks.clear();
+  if (pressed('notes') && beat !== 8) videoMarks.video(sequence[i], b, r, i);
   ink.clear();
-  if (view === 0) {
-    if (pressed('notes') && beat !== 8) ink.video(sequence[i], b, r, i);
-    return;
-  }
   const pose = skeleton(Math.max(-0.99, r));
-  if (view === 3) ink.floor(pose, angle, b, r, i);
+  if (view === 3) ink.floor(pose, origins[i], b, r, i);
   else {
     const points = studio
       ? studio.draw(pose, r, view === 2)
@@ -154,23 +154,20 @@ function update() {
   }
 }
 function reset() {
-  angle = origins[Math.max(0, section)];
+  angle = cameraStart;
   studio?.reset(angle, view === 2);
   update();
 }
 function changeMode(index) {
-  const old = view;
   view = index;
-  modes.forEach((el, i) => el.setAttribute('aria-pressed', String(i === view)));
+  modes.forEach((el, i) => el.setAttribute('aria-pressed', String(i + 1 === view)));
   const body = view === 1 || view === 2;
-  film.style.opacity = view ? '0' : '1';
-  film.style.pointerEvents = view ? 'none' : 'auto';
   canvas.hidden = !body;
-  $('legend').hidden = !view;
+  $('legend').hidden = false;
   $('camera').hidden = !body;
   $('viewHint').textContent = body
     ? t('Drag to rotate', 'Arrastra para girar')
-    : t('Overhead · next step dotted', 'Vista superior · siguiente en puntos');
+    : t('Next step dotted', 'Siguiente en puntos');
   if (body && !loading) {
     loading = import('./studio.js')
       .then(({ studio: create }) => {
@@ -195,13 +192,10 @@ function changeMode(index) {
         };
       });
   }
-  if (!body || old === 0 || old === 3) reset();
-  else {
-    studio?.reset(angle, view === 2);
-    update();
-  }
+  studio?.zoom(view === 2);
+  update();
 }
-modes.forEach((el, i) => (el.onclick = () => changeMode(i)));
+modes.forEach((el, i) => (el.onclick = () => changeMode(i + 1)));
 $('home').onclick = reset;
 $('rotate').onclick = () => {
   angle += 90;
@@ -239,8 +233,8 @@ $('notes').onclick = () => {
   update();
 };
 $('play').onclick = film.onclick = play;
-$('stage').onclick = (e) => {
-  if (e.target === $('stage') && view === 3) play();
+$('model').onclick = (e) => {
+  if (view === 3 && e.target === $('model')) play();
 };
 $('prev').onclick = () => select(section - 1);
 $('next').onclick = () => select(section + 1);
@@ -353,7 +347,7 @@ document.querySelector('.lang-toggle').addEventListener('click', (e) => {
     }),
   );
 });
-update();
+changeMode(1);
 const state = JSON.parse(sessionStorage.getItem(sessionKey) || 'null');
 sessionStorage.removeItem(sessionKey);
 if (state && Date.now() - state.stamp < 30000) {
@@ -362,7 +356,7 @@ if (state && Date.now() - state.stamp < 30000) {
   for (const key of ['notes', 'voice']) if (state[key] !== pressed(key)) $(key).click();
   const restore = () => {
     seek(state.time);
-    changeMode(state.view);
+    changeMode(state.view || 1);
     if (state.loop) $('loop').click();
     if (state.playing) film.play().catch(() => {});
   };

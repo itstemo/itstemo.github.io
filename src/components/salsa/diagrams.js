@@ -91,14 +91,14 @@ export function diagrams(canvas, es) {
     line(tag, q, dark, 6);
     line(tag, q, colors[side], 3);
     circle(q, 7, colors[side]);
-    mark(tag, beat + 1, colors[side]);
+    mark(tag, beat + 1, colors[side], 24);
     c.restore();
   }
   function shoe(point, angle, side, opacity, ghost) {
     c.save();
     c.translate(...point);
     c.rotate(angle * rad);
-    c.scale(side ? 1 : -1, 1);
+    c.scale(side ? 1.25 : -1.25, 1.25);
     c.globalAlpha = opacity;
     const path = new Path2D(
       'M -18 -46 C -22 -85 23 -79 23 -46 C 23 -22 17 -14 16 2 Q 2 11 -12 3 C -11 -16 -18 -25 -18 -46 Z M -12 10 Q 1 16 16 9 L 15 21 Q 3 31 -12 23 Z',
@@ -126,9 +126,10 @@ export function diagrams(canvas, es) {
     const anchor = beat === 8 ? pose.root : center;
     const map = (p) => {
       const [x, , z] = spin(minus(p, anchor), -origin);
-      return [288 + 4 * x, 405 - 4 * z];
+      return [288 + 5 * x, 386 - 5 * z];
     };
-    for (let y = 145; y < 655; y += 40) for (let x = 8; x < 576; x += 40) circle([x, y], 1.6, grid);
+    for (let y = 125; y < 640; y += 50)
+      for (let x = 38; x < 576; x += 50) circle([x, y], 1.6, grid);
     const { feet, yaw } = pose;
     const live = beat === 8 ? -1 : strikes.indexOf(beat === 3 || beat === 7 ? beat - 1 : beat) % 2;
     const phase = Math.max(0, r - section * 8 - beat),
@@ -147,14 +148,14 @@ export function diagrams(canvas, es) {
     }
     const facing = spin([0, 0, 1], yaw - origin);
     arrow(
-      [266 - facing[0] * 16, 164 + facing[2] * 16],
-      [266 + facing[0] * 16, 164 - facing[2] * 16],
+      [230 - facing[0] * 23, 65 + facing[2] * 23],
+      [230 + facing[0] * 23, 65 - facing[2] * 23],
       white,
     );
     c.fillStyle = white;
-    c.font = '600 17px sans-serif';
+    c.font = '600 32px sans-serif';
     c.textAlign = 'left';
-    c.fillText(es ? 'Frente' : 'Facing', 300, 169);
+    c.fillText(es ? 'Frente' : 'Facing', 275, 75);
     for (const s of live === 0 ? [1, 0] : [0, 1]) {
       const { f, angle } = feet[s],
         pos = map(f),
@@ -164,7 +165,7 @@ export function diagrams(canvas, es) {
         const pulse = Math.min(1, phase / 0.9);
         c.save();
         c.globalAlpha = 0.85 - 0.63 * pulse;
-        circle(mid, 49 + pulse * 26, colors[s], 4);
+        circle(mid, 60 + pulse * 28, colors[s], 4);
         c.restore();
       }
       shoe(pos, angle - origin, s, active ? 1 : 0.48, false);
@@ -172,7 +173,7 @@ export function diagrams(canvas, es) {
         mid,
         active && strike ? beat + 1 : labels[s],
         active ? white : colors[s],
-        active ? 22 : 15,
+        active ? 27 : 20,
       );
     }
   }
@@ -183,13 +184,13 @@ export function diagrams(canvas, es) {
       if (!pt) continue;
       let tag = [...pt];
       if (other && Math.hypot(pt[0] - other[0], pt[1] - other[1]) < 47) tag[0] += i ? 24 : -24;
-      mark(tag, labels[i], colors[i], 16);
+      mark(tag, labels[i], colors[i], 21);
     }
   }
   // The lightweight projection also works on devices with WebGL disabled.
   function fallback(pose, angle, zoom) {
     const project = (p) => {
-      const [x, y, z] = spin(minus(p, zoom ? pose.torso : pose.root), -angle - 32),
+      const [x, y, z] = spin(minus(p, zoom ? pose.torso : pose.root), -angle),
         k = zoom ? 3.45 : 2.3;
       return [288 + k * x, 390 - k * (0.95 * y + 0.31 * z)];
     };

@@ -143,13 +143,14 @@ export function studio(canvas, ink, refresh) {
   });
   function reset(degrees, detail) {
     drawing = true;
-    camera.position
-      .copy(controls.target)
-      .add(v(spin([0, 155, -445], degrees + (detail ? 38 : 28))));
-    camera.zoom = detail ? 1.58 : 1;
-    camera.updateProjectionMatrix();
+    camera.position.copy(controls.target).add(v(spin([0, 155, -445], degrees)));
+    zoom(detail);
     controls.update();
     drawing = false;
+  }
+  function zoom(detail) {
+    camera.zoom = detail ? 1.58 : 1;
+    camera.updateProjectionMatrix();
   }
   function rotate() {
     const offset = camera.position
@@ -189,5 +190,5 @@ export function studio(canvas, ink, refresh) {
         : [288 * (1 + p.x), 384 * (1 - p.y)];
     });
   }
-  return { draw, rotate, reset };
+  return { draw, rotate, reset, zoom };
 }
