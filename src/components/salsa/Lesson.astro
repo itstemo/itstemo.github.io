@@ -1,0 +1,338 @@
+---
+import Base from '../../layouts/Base.astro';
+import sequence from './sequence.json';
+import './lesson.css';
+interface Props {
+  lang: 'en' | 'es';
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+const t = (en: string, esText: string) => (es ? esText : en);
+const title = t('Salsa turns', 'Vueltas de salsa');
+const path = '/misc_projects/salsa/';
+const cmd = [
+  ['play', t('Play', 'Reproducir'), 'M7 4L20 12 7 20Z'],
+  ['restart', t('Restart figure', 'Reiniciar figura'), 'M3 4V10H9 M3 10A9 9 0 1 1 5 18'],
+  ['less', t('Previous count', 'Tiempo anterior'), 'M15 5L8 12L15 19'],
+  ['more', t('Next count', 'Tiempo siguiente'), 'M9 5L16 12L9 19'],
+  [
+    'mute',
+    t('Mute music', 'Silenciar música'),
+    'M3 9H7L12 5V19L7 15H3Z M16 9Q19 12 16 15 M19 6Q25 12 19 18',
+  ],
+  ['full', t('Full screen', 'Pantalla completa'), 'M3 9V4H9 M15 4H21V9 M3 15V20H9 M15 20H21V15'],
+];
+---
+
+<Base
+  title={title + ' — Temo Ojeda'}
+  lang={lang}
+  altLangHref={(es ? '' : '/es') + path}
+  description={t(
+    'Practice the salsa lead one count at a time with video, a rotating 3D figure and animated footwork.',
+    'Practica la guía de salsa tiempo por tiempo con video, una figura 3D y pasos animados.',
+  )}
+>
+  <div class="salsa" id="salsa">
+    <section id="player" aria-label={title}>
+      <div id="modes">
+        <div id="leadCue">
+          <span id="instructor">Instructor</span>
+          <div id="upNext" hidden>
+            <span class="still" aria-hidden="true"></span>
+            <div>
+              <small id="upLabel"></small>
+              <strong id="upMove"></strong>
+            </div>
+          </div>
+        </div>
+        {(es ? ['Guía 3D', 'Manos', 'Pies'] : ['Leader 3D', 'Hands', 'Feet']).map((label, i) => (
+          <button aria-controls="model" aria-pressed={i === 0 ? 'true' : 'false'}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div id="stage">
+        <div id="caption">
+          <span id="move"></span>
+          <span id="cue"></span>
+          <span id="question" hidden>
+            {t('What comes next?', '¿Qué sigue?')}
+          </span>
+        </div>
+        <div class="demo">
+          <video
+            id="film"
+            playsinline
+            preload="metadata"
+            controls
+            src={path + 'practice.mp4'}
+            poster={path + 'poster.jpg'}
+          ></video>
+          <audio id="voiceTrack" preload="none" src={path + lang + '.m4a'}></audio>
+          <canvas id="videoMarks" width="864" height="1152" aria-hidden="true"></canvas>
+        </div>
+        <div id="model">
+          <canvas id="figure" hidden></canvas>
+          <canvas id="overlay" width="864" height="1152" aria-hidden="true"></canvas>
+          <div id="camera" hidden>
+            <button id="rotate" title={t('Rotate 90°', 'Girar 90°')}>
+              ↻ 90°
+            </button>
+            <button id="home">{t('Reset view', 'Restablecer')}</button>
+          </div>
+          <div id="legend" hidden>
+            <span>{t('Left', 'Izquierda')}</span>
+            <span id="viewHint"></span>
+            <span>{t('Right', 'Derecha')}</span>
+          </div>
+          <div id="landing">
+            <span id="beatLabel"></span>
+            <span id="stepLabel"></span>
+          </div>
+        </div>
+      </div>
+      <div class="transport">
+        <input
+          type="range"
+          min="0"
+          max="58.88"
+          step="0.001"
+          value="0"
+          aria-label={t('Video position', 'Posición del video')}
+          id="scrub"
+        />
+        <div class="bar">
+          {cmd.map(([id, label, d]) => (
+            <>
+              {id === 'mute' && (
+                <>
+                  <span id="time"></span>
+                  <select id="rate" aria-label={t('Speed', 'Velocidad')}>
+                    {[0.25, 0.5, 0.75, 1].map((r) => (
+                      <option value={r} selected={r === 0.75}>
+                        {r}×
+                      </option>
+                    ))}
+                  </select>
+                </>
+              )}
+              <button id={id} title={label} aria-label={label}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={d} />
+                </svg>
+              </button>
+            </>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="lesson">
+      <div class="headline">
+        <h1>
+          {es ? 'Vueltas de' : 'Salsa'} <em>{es ? 'salsa' : 'turns'}</em>
+        </h1>
+        <button class="link" id="help">
+          {t('Guide', 'Ayuda')}
+        </button>
+      </div>
+      <p class="intro">{t('Leader’s practice', 'Práctica del guía')} · Salsa cubana en línea</p>
+      <div class="tools">
+        <select id="practice" aria-label={t('Playback mode', 'Modo de práctica')}>
+          <option value="all">{t('Full combo', 'Todo seguido')}</option>
+          <option value="pause">{t('Pause after each', 'Pausa por figura')}</option>
+          <option value="loop">{t('Loop figure', 'Repetir figura')}</option>
+        </select>
+        <button id="voice" aria-pressed="false">
+          {t('Voice', 'Voz')}
+        </button>
+        <button id="notes" aria-pressed="false">
+          {t('Step details', 'Detalles')}
+        </button>
+      </div>
+      <div class="live">
+        <div class="row">
+          <h2 id="name">{sequence[0][lang].name}</h2>
+          <div class="jump">
+            {['prev', 'next'].map((id, i) => (
+              <button
+                id={id}
+                aria-label={
+                  i ? t('Next figure', 'Siguiente figura') : t('Previous figure', 'Figura anterior')
+                }
+              >
+                {i ? '→' : '←'}
+              </button>
+            ))}
+          </div>
+        </div>
+        <p id="variant"></p>
+        <div id="sing">
+          <span id="call"></span>
+          <span id="answer"></span>
+        </div>
+        <div id="counts">
+          {Array.from({ length: 8 }, (_, i) => (
+            <button>
+              <b>{i + 1}</b>
+              <span></span>
+              <small></small>
+            </button>
+          ))}
+        </div>
+        <dl>
+          {[
+            ['hands', t('Hands', 'Manos')],
+            ['feet', t('Feet', 'Pies')],
+          ].map(([id, label]) => (
+            <div class="breakdown">
+              <dt>{label}</dt>
+              <dd id={id}></dd>
+            </div>
+          ))}
+          <div>
+            <dt>{t('Next', 'Sigue')}</dt>
+            <dd>
+              <button id="reveal" class="link" aria-controls="memory" hidden>
+                {t('Show next move', 'Ver siguiente figura')}
+              </button>
+              <span id="memory"></span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <div class="row">
+        <h2 id="sequenceTitle">{t('Full sequence', 'Secuencia completa')}</h2>
+        <button class="link" id="browse" aria-controls="sequence" aria-expanded="false" hidden>
+          {t('Show all figures', 'Ver todas las figuras')}
+        </button>
+        <button class="link" id="start">
+          {t('Play all', 'Ver todo')}
+        </button>
+      </div>
+      <ol id="sequence">
+        {sequence.map((m, i) => (
+          <li>
+            <button>
+              <span
+                class="still"
+                style={`background-position:${(i % 5) * 25}% ${(Math.floor(i / 5) * 100) / 3}%`}
+              ></span>
+              <span>
+                <strong>{m[lang].name}</strong>
+                <small>{m[lang].variation}</small>
+              </span>
+              <time></time>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <dialog id="guide">
+      <div class="row">
+        <h2>{t('Practice guide', 'Guía de práctica')}</h2>
+        <button id="close" aria-label={t('Close', 'Cerrar')}>
+          ×
+        </button>
+      </div>
+      {es ? (
+        <div>
+          <p>
+            Empieza con <strong>Pausa por figura</strong>. Mira al guía y canta las dos frases con
+            la voz. En la pausa, di qué figura sigue antes de verla. Pulsa reproducir para continuar
+            o la flecha circular para volver a empezar la figura.
+          </p>
+          <p>
+            Compara la misma figura en Manos y después en Pies. Activa <strong>Detalles</strong> y
+            toca un tiempo para detener ambas vistas. I y D indican qué pie recibe el peso. Para
+            practicar la transición, vuelve a <strong>Todo seguido</strong>. Del 5 al 8, mira
+            «Sigue» sobre el video. Di la frase en primera persona y prepara la mano para el 1.
+          </p>
+          <p>
+            <strong>¿Llave u hombros?</strong> Después del básico suelto, retoma ambas manos y
+            recuerda «vuelta completa, izquierda baja». Después de «giro yo, luego ella», retoma
+            ambas manos y piensa «media vuelta, hombros».
+          </p>
+          <p>
+            <strong>En el básico</strong>, adelanta el izquierdo en 1, devuelve el peso al derecho
+            en 2 y pisa con el izquierdo junto al derecho en 3. El 3 sí lleva peso. En el video él a
+            veces lleva el pie más atrás. Para practicar, márcalo en tu sitio. En 4 haz una pausa.
+            Repite hacia atrás con el derecho en 5–6–7 y pausa en 8.
+          </p>
+          <p>
+            <strong>En Pies</strong>, el número indica el apoyo y el contorno punteado anticipa el
+            siguiente. En un cruce, el 3 abre espacio. En el cruce inverso de 0:33, abre a tu
+            derecha. La vuelta interna de ella es hacia su izquierda y la externa hacia su derecha.
+          </p>
+          <p>
+            <strong>En Guía 3D o Manos</strong>, arrastra para girar la cámara y usa dos dedos o la
+            rueda para acercarte. El turquesa es tu izquierda y el dorado tu derecha. Las
+            animaciones simplifican los movimientos. Los tiempos y nombres son una interpretación
+            del video.
+          </p>
+          <p>
+            Las flechas junto al video avanzan un tiempo con pausa. Usa coma y punto para hacer lo
+            mismo, las flechas del teclado para cambiar de figura, espacio para pausar y L para
+            repetir.
+          </p>
+          <p>
+            En la llave, la mano baja pasa detrás de la cintura. Suelta si hay tensión. En el
+            peinado la mano pasa sobre la cabeza sin girar el cuerpo.
+          </p>
+        </div>
+      ) : (
+        <div>
+          <p>
+            Start with <strong>Pause after each</strong>. Watch the leader and sing both phrases
+            with Voice. At the pause, try to name the next move before revealing it. Press play to
+            continue or the circular arrow to revisit the figure.
+          </p>
+          <p>
+            Compare the same figure in Hands, then Feet. Turn on <strong>Step details</strong> and
+            tap a count to freeze both views. L and R show which foot takes weight. Switch to
+            <strong>Full combo</strong> and look above the video on 5–8. Say the “Next up” cue from
+            the leader’s point of view and get your hand ready for 1.
+          </p>
+          <p>
+            <strong>Lock or shoulders?</strong> After the hands-free basic, reconnect and think
+            “full turn, left low.” After “I turn, then she turns,” reconnect and think “half turn,
+            shoulders.”
+          </p>
+          <p>
+            <strong>On the basic</strong>, step forward left on 1, recover onto the right on 2, then
+            put the left down beside the right on 3. Take weight on 3. He sometimes steps farther
+            back in the clip. Practice the compact version in place. Hold on 4. Repeat backward with
+            the right on 5–6–7 and hold on 8.
+          </p>
+          <p>
+            <strong>In Feet</strong>, the number shows the landing and the dashed outline previews
+            the next placement. On a cross-body lead, 3 clears the line. On the reverse cross at
+            0:33, open to your right. An inside turn takes her left and an outside turn takes her
+            right.
+          </p>
+          <p>
+            <strong>In Leader 3D or Hands</strong>, drag to orbit and pinch or scroll to zoom. Teal
+            is your left and gold your right. The animations are simplified. Counts and figure names
+            are interpretations of the clip.
+          </p>
+          <p>
+            The arrows by the video pause and step one beat at a time. Comma and period do the same.
+            Arrow keys change figures, space pauses and L loops the figure.
+          </p>
+          <p>
+            In a hammerlock, one hand stays low behind the turning dancer’s waist. Release if
+            there’s tension. A comb passes a hand over the head without a body turn.
+          </p>
+        </div>
+      )}
+      <a href="https://www.themamboguild.com/glossary">The Mambo Guild</a> ·{' '}
+      <a href="https://www.salsaculto.com/cultura/pasos-de-salsa-nombres">Salsaculto</a> ·{' '}
+      <a href="https://www.mathiasellmann.de/en/salsa/movement-lexicon/reverse-cross-body.html">
+        Salsa Movement Lexicon
+      </a>
+    </dialog>
+  </div>
+</Base>
+<script>
+  import './player.js';
+</script>
