@@ -1,0 +1,91 @@
+---
+import AtlasPage from '../../components/mezcalero-atlas/AtlasPage.astro';
+---
+
+<AtlasPage
+  lang="en"
+  kind="privacy"
+  title="Privacy"
+  description="How Mezcalero Atlas for iPhone handles your data: what stays on your device, what syncs, location, retention, and deletion."
+>
+  <p>
+    This policy covers Mezcalero Atlas, an iPhone app by Temo Ojeda. Contact:
+    <a href="mailto:hola@itstemo.com">hola@itstemo.com</a>.
+  </p>
+
+  <h2>What stays on your device</h2>
+  <p>
+    Photos, free-form tasting notes, and where you bought a bottle and what you paid stay on your
+    device and are not sent to the server. Label text is read on your device; you review it before
+    saving.
+  </p>
+
+  <h2>What syncs</h2>
+  <p>
+    If you have an account, these fields are sent to the server for each bottle: title, rating,
+    descriptors, date, and the fields you confirm, including recognized label text with the detected language and recognition confidence.
+  </p>
+
+  <h2>Account and sign-in</h2>
+  <p>
+    Your account is identified by your email address. You sign in with a one-time code sent by
+    email. We store your account ID, sign-in sessions and hashes of pending codes.
+  </p>
+
+  <h2>Service providers</h2>
+  <ul>
+    <li>Cloudflare Workers and D1 run the server and store its data.</li>
+    <li>Resend delivers sign-in code emails.</li>
+    <li>Apple performs reverse geocoding (see Location).</li>
+  </ul>
+  <p>
+    IP addresses are used to limit request rates. There is no advertising tracking, and data is not
+    sold.
+  </p>
+
+  <h2>Public registry and reviews</h2>
+  <p>
+    Proposals are linked to your account for editing. The public registry omits your email address and account ID. If a maestro is approved, the fields
+    printed on the label may appear in the public catalogue, without details that identify your
+    account, raw recognized text, or personal fields.
+  </p>
+  <p>Corrections, reports, and pin suggestions are reviewed privately.</p>
+
+  <h2>Location</h2>
+  <p>
+    Location is optional. You can add a maestro's location with GPS, a map pin, or a map link. For
+    reverse geocoding, Apple receives coordinates rounded to about 11 km, unless the maestro has explicitly authorized sharing the exact point.
+  </p>
+  <p>
+    The server stores only the state, municipio, and region. If you provide a precise, maestro-approved
+    location, the exact point is also kept as a private suggestion until an administrator approves
+    it.
+  </p>
+
+  <h2>Retention</h2>
+  <p>
+    While your account exists, synced data is kept unless you delete it. When you delete a bottle, a
+    deletion marker used for sync is kept and purged after 90 days.
+  </p>
+
+  <h2>Deleting your account</h2>
+  <p>
+    In the app: <strong>⋯ › Ajustes › Cuenta › Eliminar mi cuenta y mis datos</strong> from the map.
+    This requires a network connection, and you can choose to erase local data too.
+  </p>
+  <p>
+    Deletion removes from the server your account, sessions, sign-in codes, waitlist entries, and
+    your bottles. Registry proposals, corrections, reports, and private pin suggestions may remain,
+    no longer linked to your account.
+  </p>
+
+  <h2>Your choices</h2>
+  <p>
+    Write to <a href="mailto:hola@itstemo.com">hola@itstemo.com</a> to access or correct your data,
+    object to its use, withdraw consent, request deletion, or correct profile or location
+    information.
+  </p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, this page and its date will be updated.</p>
+</AtlasPage>
