@@ -1,0 +1,91 @@
+---
+import AtlasPage from '../../../components/mezcalero-atlas/AtlasPage.astro';
+---
+
+<AtlasPage
+  lang="es"
+  kind="privacy"
+  title="Privacidad"
+  description="Cómo maneja tus datos Mezcalero Atlas para iPhone: qué se queda en tu dispositivo, qué se sincroniza, ubicación, conservación y eliminación."
+>
+  <p>
+    Este aviso cubre Mezcalero Atlas, una app para iPhone de Temo Ojeda. Contacto:
+    <a href="mailto:hola@itstemo.com">hola@itstemo.com</a>.
+  </p>
+
+  <h2>Qué se queda en tu dispositivo</h2>
+  <p>
+    Las fotos, las notas personales de cata y el lugar y precio de compra se quedan en tu dispositivo y
+    no se envían al servidor. El texto de la etiqueta se lee en tu dispositivo y lo revisas antes de
+    guardar.
+  </p>
+
+  <h2>Qué se sincroniza</h2>
+  <p>
+    Si tienes cuenta, de cada botella se envían al servidor: título, calificación, descriptores,
+    fecha y los campos que confirmas, incluido el texto reconocido de la etiqueta con el idioma detectado y el grado de confianza de la lectura.
+  </p>
+
+  <h2>Cuenta e inicio de sesión</h2>
+  <p>
+    Tu cuenta se identifica con tu correo. Inicias sesión con un código de un solo uso que llega por
+    correo. Guardamos tu identificador de cuenta, tus sesiones y una huella de los códigos pendientes.
+  </p>
+
+  <h2>Proveedores</h2>
+  <ul>
+    <li>Cloudflare Workers y D1 ejecutan el servidor y guardan sus datos.</li>
+    <li>Resend envía los correos con el código de acceso.</li>
+    <li>Apple hace la geocodificación inversa (ver Ubicación).</li>
+  </ul>
+  <p>
+    Las direcciones IP se usan para limitar la frecuencia de solicitudes. No hay rastreo publicitario
+    y los datos no se venden.
+  </p>
+
+  <h2>Registro público y revisiones</h2>
+  <p>
+    Guardamos las propuestas con tu cuenta para que puedas editarlas. El registro público no muestra tu correo ni tu identificador. Si se aprueba un maestro, los
+    campos impresos en la etiqueta pueden aparecer en el catálogo público, sin datos que identifiquen
+    tu cuenta, sin el texto reconocido sin procesar y sin campos personales.
+  </p>
+  <p>Las correcciones, los reportes y las sugerencias de ubicación se revisan en privado.</p>
+
+  <h2>Ubicación</h2>
+  <p>
+    La ubicación es opcional. Puedes indicar dónde está un maestro con GPS, un pin en el mapa o un
+    enlace de mapa. Para la geocodificación inversa, Apple recibe coordenadas redondeadas a unos 11
+    km, salvo que el maestro haya autorizado expresamente el uso del punto exacto.
+  </p>
+  <p>
+    El servidor guarda solo el estado, el municipio y la región. Si indicas un punto preciso con autorización del maestro, el punto exacto también se guarda como sugerencia privada hasta que un
+    administrador lo apruebe.
+  </p>
+
+  <h2>Conservación</h2>
+  <p>
+    Mientras tu cuenta exista, los datos sincronizados se conservan salvo que los borres. Al borrar
+    una botella, se guarda una marca de eliminación para la sincronización, que se depura una vez transcurridos 90 días.
+  </p>
+
+  <h2>Eliminar tu cuenta</h2>
+  <p>
+    En la app, desde el mapa: <strong>⋯ › Ajustes › Cuenta › Eliminar mi cuenta y mis datos</strong>.
+    Necesitas conexión a internet y puedes elegir borrar también los datos locales.
+  </p>
+  <p>
+    La eliminación borra del servidor tu cuenta, sesiones, códigos de acceso, registros en la lista de
+    espera y tus botellas. Las propuestas al registro, correcciones, reportes y sugerencias privadas
+    de ubicación pueden conservarse, ya sin vínculo con tu cuenta.
+  </p>
+
+  <h2>Tus opciones</h2>
+  <p>
+    Escribe a <a href="mailto:hola@itstemo.com">hola@itstemo.com</a> para acceder a tus datos o
+    rectificarlos, oponerte a su uso, retirar tu consentimiento, solicitar su eliminación o corregir
+    información de perfil o ubicación.
+  </p>
+
+  <h2>Cambios</h2>
+  <p>Si este aviso cambia, se actualizarán esta página y su fecha.</p>
+</AtlasPage>
