@@ -261,9 +261,11 @@ body:has(.salsa) .site-header {
     font-variant-numeric: tabular-nums;
   }
   & #player {
+    --cue-height: 94px;
+    --mode-height: 54px;
     container-name: comparison;
     width: 100%;
-    max-width: max(580px, calc((100svh - 267px) * 1.5));
+    max-width: max(580px, calc((100svh - 350px) * 1.5));
     position: sticky;
     top: 12px;
     justify-self: center;
@@ -276,39 +278,70 @@ body:has(.salsa) .site-header {
     color: var(--ink);
     background: var(--paper);
   }
-  & #leadCue {
+  & #move {
     width: 50%;
-    font-weight: 700;
-    font-size: 0.96rem;
+    padding-right: 2%;
+    font: italic clamp(18px, 3.35cqw, 26px)/1 var(--font-display);
+    text-wrap: balance;
   }
+  & #leadCue {
+    container: prompts / inline-size;
+    background: var(--salsa-stage);
+    color: var(--salsa-white);
+    display: flex;
+    min-height: var(--cue-height);
+    align-items: stretch;
+    padding-block: 5px;
+    overflow: hidden;
+  }
+  & #caption,
   & #upNext {
     display: flex;
+    padding: 6px 3%;
+    line-height: 1.15;
     align-items: center;
-    gap: 10px;
-    padding-right: 4px;
-    line-height: 1.1;
+  }
+  & #caption {
+    flex: 1;
+    justify-content: center;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  & #leadCue small {
+    font-size: clamp(11px, 1.75cqw, 14px);
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    display: block;
+    margin-bottom: 4px;
+  }
+  & #caption small {
+    color: var(--salsa-faint);
+  }
+  & #leadCue strong {
+    display: block;
+    font-size: clamp(15px, 2.8cqw, 23px);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  & #upNext {
+    flex: none;
+    width: 50%;
+    gap: 12px;
+    color: var(--salsa-stage);
+    background: var(--salsa-right);
+    border-radius: 6px 0 0 6px;
   }
   & #upNext .still {
-    width: 47px;
     flex: none;
-  }
-  & #upNext small {
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--body);
-    display: block;
-    margin-bottom: 2px;
-  }
-  & #upMove {
-    font-size: clamp(13px, 2cqw, 16px);
-    display: block;
+    width: 64px;
+    border-radius: 3px;
   }
   & #modes button {
     flex: 1;
     font-weight: 700;
     font-size: clamp(13px, 1.9cqw, 16px);
-    min-height: 42px;
+    min-height: var(--mode-height);
   }
   & #stage {
     container-type: inline-size;
@@ -354,24 +387,6 @@ body:has(.salsa) .site-header {
   }
   & #figure:active {
     cursor: grabbing;
-  }
-  & #caption {
-    position: absolute;
-    inset: 0 50% auto 0;
-    z-index: 1;
-    padding: 2% 2.5% 4%;
-    background: linear-gradient(var(--salsa-glass), transparent);
-    display: grid;
-    gap: 5px;
-  }
-  & #move {
-    font: italic 3.4cqw/1.07 var(--font-display);
-  }
-  & #cue,
-  & #question {
-    font-size: 1.8cqw;
-    font-weight: 600;
-    text-shadow: 0 1px 3px var(--salsa-stage);
   }
   & #legend {
     position: absolute;
@@ -488,7 +503,10 @@ body:has(.salsa) .site-header {
     display: grid;
     align-content: center;
     justify-content: center;
-    grid-template-columns: min(100vw, calc((100dvh - 116px) * 1.5));
+    grid-template-columns: min(
+      100vw,
+      calc((100dvh - 74px - var(--cue-height) - var(--mode-height)) * 1.5)
+    );
     z-index: 100;
   }
 
@@ -584,23 +602,29 @@ body:has(.salsa) .site-header {
     font-size: clamp(10px, 5.5cqw, 12px);
   }
 }
-@media (min-height: 580px) {
-  @container comparison (max-width: 570px) {
-    .salsa #caption {
-      position: static;
-      grid-column: 1/-1;
-      padding: 8px 3%;
-      gap: 3px;
-      background: none;
-    }
-    .salsa #move {
-      font-size: clamp(18px, 5.6cqw, 24px);
-    }
-    .salsa #cue,
-    .salsa #question {
-      font-size: clamp(10px, 3.45cqw, 14px);
-      line-height: 1.2;
-    }
+@media (prefers-reduced-motion: no-preference) {
+  .salsa #upNext {
+    animation: salsa-preview 180ms ease-out;
+  }
+}
+@keyframes salsa-preview {
+  from {
+    opacity: 0.25;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@container prompts (max-width: 710px) {
+  .salsa #upNext .still {
+    display: none;
+  }
+}
+@container prompts (max-width: 450px) {
+  .salsa #leadCue strong {
+    font-size: clamp(13px, 4.3cqw, 17px);
   }
 }
 @media (max-height: 500px) {
@@ -615,22 +639,47 @@ body:has(.salsa) .site-header {
 }
 
 @container modeBar (max-width: 555px) {
-  .salsa #upNext .still {
-    display: none;
-  }
-  .salsa #instructor {
-    font-size: 13px;
-  }
-  .salsa #upMove {
-    font-size: clamp(10px, 3.45cqw, 14px);
-  }
-  .salsa #upNext small {
-    font-size: 9px;
+  .salsa #move {
+    font-size: clamp(15px, 4.8cqw, 21px);
   }
   .salsa #modes button {
     font-size: clamp(10px, 3.3cqw, 13px);
   }
   .salsa #modes button:first-of-type {
     flex: 1.38;
+  }
+}
+
+@media (max-height: 530px) {
+  .salsa #player {
+    --cue-height: 74px;
+    --mode-height: 42px;
+  }
+  .salsa #leadCue strong {
+    font-size: 13px;
+  }
+  .salsa #leadCue small {
+    font-size: 10px;
+    margin-bottom: 2px;
+  }
+  .salsa #caption,
+  .salsa #upNext {
+    padding-block: 2px;
+  }
+  .salsa #move {
+    font-size: 15px;
+  }
+}
+@media (max-height: 365px) {
+  .salsa #player:is(:fullscreen, .expanded) {
+    --mode-height: 34px;
+    --cue-height: 72px;
+    grid-template-columns: min(100vw, calc((100dvh - 160px) * 1.5));
+  }
+  .salsa #player:is(:fullscreen, .expanded) .transport {
+    padding-bottom: 0;
+  }
+  .salsa #player:is(:fullscreen, .expanded) .bar button {
+    height: 31px;
   }
 }

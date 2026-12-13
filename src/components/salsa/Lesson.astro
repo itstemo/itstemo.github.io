@@ -36,16 +36,7 @@ const cmd = [
   <div class="salsa" id="salsa">
     <section id="player" aria-label={title}>
       <div id="modes">
-        <div id="leadCue">
-          <span id="instructor">Instructor</span>
-          <div id="upNext" hidden>
-            <span class="still" aria-hidden="true"></span>
-            <div>
-              <small id="upLabel"></small>
-              <strong id="upMove"></strong>
-            </div>
-          </div>
-        </div>
+        <span id="move"></span>
         {(es ? ['Guía 3D', 'Manos', 'Pies'] : ['Leader 3D', 'Hands', 'Feet']).map((label, i) => (
           <button aria-controls="model" aria-pressed={i === 0 ? 'true' : 'false'}>
             {label}
@@ -53,13 +44,6 @@ const cmd = [
         ))}
       </div>
       <div id="stage">
-        <div id="caption">
-          <span id="move"></span>
-          <span id="cue"></span>
-          <span id="question" hidden>
-            {t('What comes next?', '¿Qué sigue?')}
-          </span>
-        </div>
         <div class="demo">
           <video
             id="film"
@@ -92,6 +76,22 @@ const cmd = [
           </div>
         </div>
       </div>
+      <div id="leadCue">
+        <div id="caption">
+          <small>{t('Now', 'Ahora')}</small>
+          <strong id="cue"></strong>
+          <strong id="question" hidden>
+            {t('What comes next?', '¿Qué sigue?')}
+          </strong>
+        </div>
+        <div id="upNext" hidden>
+          <span class="still" aria-hidden="true"></span>
+          <div>
+            <small id="upLabel"></small>
+            <strong id="upMove"></strong>
+          </div>
+        </div>
+      </div>
       <div class="transport">
         <input
           type="range"
@@ -101,6 +101,8 @@ const cmd = [
           value="0"
           aria-label={t('Video position', 'Posición del video')}
           id="scrub"
+          aria-keyshortcuts="ArrowLeft ArrowRight"
+          title={t('← / → Pause and step one second', '← / → Pausa y desplázate un segundo')}
         />
         <div class="bar">
           {cmd.map(([id, label, d]) => (
@@ -246,7 +248,7 @@ const cmd = [
             Compara la misma figura en Manos y después en Pies. Activa <strong>Detalles</strong> y
             toca un tiempo para detener ambas vistas. I y D indican qué pie recibe el peso. Para
             practicar la transición, vuelve a <strong>Todo seguido</strong>. Del 5 al 8, mira
-            «Sigue» sobre el video. Di la frase en primera persona y prepara la mano para el 1.
+            «Sigue» debajo del video. Di la frase en primera persona y prepara la mano para el 1.
           </p>
           <p>
             <strong>¿Llave u hombros?</strong> Después del básico suelto, retoma ambas manos y
@@ -271,9 +273,10 @@ const cmd = [
             del video.
           </p>
           <p>
-            Las flechas junto al video avanzan un tiempo con pausa. Usa coma y punto para hacer lo
-            mismo, las flechas del teclado para cambiar de figura, espacio para pausar y L para
-            repetir.
+            <strong>← y →</strong> pausan el video y retroceden o avanzan un segundo. Usa
+            <strong>Mayús + ← o →</strong> para cambiar de figura. La coma y el punto recorren un
+            tiempo a la vez, igual que las flechas bajo el video. Usa la barra espaciadora para
+            reproducir o pausar y L para repetir la figura.
           </p>
           <p>
             En la llave, la mano baja pasa detrás de la cintura. Suelta si hay tensión. En el
@@ -290,7 +293,7 @@ const cmd = [
           <p>
             Compare the same figure in Hands, then Feet. Turn on <strong>Step details</strong> and
             tap a count to freeze both views. L and R show which foot takes weight. Switch to
-            <strong>Full combo</strong> and look above the video on 5–8. Say the “Next up” cue from
+            <strong>Full combo</strong> and look below the video on 5–8. Say the “Next up” cue from
             the leader’s point of view and get your hand ready for 1.
           </p>
           <p>
@@ -316,8 +319,10 @@ const cmd = [
             are interpretations of the clip.
           </p>
           <p>
-            The arrows by the video pause and step one beat at a time. Comma and period do the same.
-            Arrow keys change figures, space pauses and L loops the figure.
+            <strong>← and →</strong> pause and move one second back or forward. Use
+            <strong>Shift + ← or →</strong> to change figures. Comma and period step one beat at a
+            time, just like the arrows under the video. Space plays or pauses and L loops the
+            figure.
           </p>
           <p>
             In a hammerlock, one hand stays low behind the turning dancer’s waist. Release if

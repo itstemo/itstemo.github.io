@@ -111,14 +111,16 @@ function previewNext(reveal = false) {
   updateNextCue();
   updateQuestion();
 }
-// Leave the first half for the current figure. The preview uses the existing
-// instructor label, keeping the footage and both dancers unobstructed.
+// Introduce the next figure on 5 without interrupting the current hand cue.
 function updateNextCue() {
   const target = looping() ? section : section + 1;
   const show = beat >= 4 && beat < 8 && !!moves[target] && !$('memory').hidden;
   $('upNext').hidden = !show;
-  $('instructor').hidden = show;
   if (!show) return;
+  // Avoid triggering the entrance animation or repeating a cue on every beat.
+  const key = practice.value + target;
+  if ($('upNext').dataset.key === key) return;
+  $('upNext').dataset.key = key;
   $('upLabel').textContent = looping() ? t('Repeat', 'Repite') : t('Next up', 'Sigue');
   $('upMove').textContent = moves[target].prompt;
   $('upNext').querySelector('.still').style.backgroundPosition =
@@ -336,11 +338,12 @@ $('help').onclick = () => {
   $('guide').showModal();
 };
 $('close').onclick = () => $('guide').close();
-$('scrub').oninput = (e) => {
-  const time = +e.target.value;
-  lock = moves.findLastIndex((_, i) => i === 0 || timeOf(i * 8) <= time);
+function scrubTo(seconds) {
+  const time = Math.max(0, Math.min(film.duration || +$('scrub').max, seconds));
   seek(time);
-};
+  lock = section;
+}
+$('scrub').oninput = (e) => scrubTo(+e.target.value);
 $('rate').onchange = (e) => {
   film.playbackRate = +e.target.value;
   syncVoice();
@@ -401,14 +404,28 @@ film.onended = () => {
 };
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') player.classList.remove('expanded');
-  if ($('guide').open || e.altKey || e.ctrlKey || e.metaKey || e.target.matches('input,select'))
+  if (
+    $('guide').open ||
+    e.altKey ||
+    e.ctrlKey ||
+    e.metaKey ||
+    e.target.matches('input:not(#scrub),select')
+  )
     return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    const direction = e.key === 'ArrowLeft' ? -1 : 1;
+    if (e.shiftKey) select(section + direction);
+    else {
+      film.pause();
+      scrubTo(film.currentTime + direction);
+    }
+    return;
+  }
   if (e.code === 'Space' && !e.target.matches('button:focus-visible,a')) {
     e.preventDefault();
     play();
   }
-  if (e.key === 'ArrowLeft') select(section - 1);
-  if (e.key === 'ArrowRight') select(section + 1);
   if (e.key === ',') step(-1);
   if (e.key === '.') step(1);
   if (e.key.toLowerCase() === 'l') {
