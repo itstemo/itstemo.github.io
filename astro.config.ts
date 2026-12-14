@@ -2,6 +2,12 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://itstemo.github.io',
+  redirects: {
+    '/mezcalero-atlas': '/mezcal-atlas/',
+    '/mezcalero-atlas/privacy': '/mezcal-atlas/privacy/',
+    '/es/mezcalero-atlas': '/es/mezcal-atlas/',
+    '/es/mezcalero-atlas/privacidad': '/es/mezcal-atlas/privacidad/',
+  },
   build: {
     // Ship the CSS in the HTML instead of as a render-blocking request. While
     // that request is in flight the browser paints a bare canvas coloured from
