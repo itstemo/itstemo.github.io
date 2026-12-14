@@ -14,8 +14,8 @@ interface Props {
 const { lang, kind, title, description } = Astro.props;
 
 const routes: Record<Kind, Record<Lang, string>> = {
-  support: { en: '/mezcalero-atlas/', es: '/es/mezcalero-atlas/' },
-  privacy: { en: '/mezcalero-atlas/privacy/', es: '/es/mezcalero-atlas/privacidad/' },
+  support: { en: '/mezcal-atlas/', es: '/es/mezcal-atlas/' },
+  privacy: { en: '/mezcal-atlas/privacy/', es: '/es/mezcal-atlas/privacidad/' },
 };
 
 const copy = {
@@ -33,19 +33,19 @@ const updated = new Date(Date.UTC(2026, 11, 13)).toLocaleDateString(
 ---
 
 <Base
-  title={`${title} — Mezcalero Atlas`}
+  title={`${title} — Mezcal Atlas`}
   description={description}
   lang={lang}
   altLangHref={routes[kind][otherLang]}
 >
   <article class="atlas">
-    <p class="meta">Mezcalero Atlas</p>
+    <p class="meta">Mezcal Atlas</p>
     <h1 class="page-title">{title}</h1>
     <p class="meta updated">{copy.updated}: {updated}</p>
     <div class="prose">
       <slot />
     </div>
-    <nav class="atlas-nav meta" aria-label="Mezcalero Atlas">
+    <nav class="atlas-nav meta" aria-label="Mezcal Atlas">
       <a href={routes[sibling][lang]} class="link">{copy[sibling]}</a>
     </nav>
   </article>
